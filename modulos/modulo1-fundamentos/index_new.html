@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1: Fundamentos da Web - Santos Tech</title>
+    <link rel="stylesheet" href="../../../assets/css/global.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="animate-fade-in">
+    <!-- Hero Section -->
+    <section class="hero-section py-16 px-8 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white/20 p-3 rounded-full mr-4">
+                    <i data-lucide="code" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl font-bold">Fundamentos da Web</h1>
+            </div>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Aprenda os conceitos essenciais de HTML, CSS e JavaScript que formam a base de qualquer aplicação web moderna.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 inline mr-2"></i>
+                    HTML5 Semântico
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 inline mr-2"></i>
+                    CSS3 Moderno
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 inline mr-2"></i>
+                    JavaScript Básico
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 inline mr-2"></i>
+                    Layout Responsivo
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold">Seu Progresso no Módulo</h2>
+                <span class="text-sm text-gray-600">Seção 1 de 12</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-gradient-to-r from-red-500 to-red-600 h-2 rounded-full w-1/12 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="space-y-12">
+            <!-- HTML5 Semântico e Estrutura -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="file-text" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">HTML5: Estrutura Semântica e Elementos</h2>
+                        <p class="text-gray-600">Elementos semânticos, estrutura de página, acessibilidade e melhores práticas.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Elementos Estruturais -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="layout" class="w-5 h-5 mr-2"></i>
+                            Elementos Estruturais HTML5
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;header&gt;</code>
+                                <span>Cabeçalho da página</span>
+                            </div>
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;nav&gt;</code>
+                                <span>Navegação principal</span>
+                            </div>
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;main&gt;</code>
+                                <span>Conteúdo principal</span>
+                            </div>
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;section&gt;</code>
+                                <span>Seções temáticas</span>
+                            </div>
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;article&gt;</code>
+                                <span>Conteúdo independente</span>
+                            </div>
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;aside&gt;</code>
+                                <span>Conteúdo lateral</span>
+                            </div>
+                            <div class="flex items-center">
+                                <code class="bg-blue-200 px-2 py-1 rounded text-xs mr-2">&lt;footer&gt;</code>
+                                <span>Rodapé da página</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Elementos de Texto -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-3 flex items-center">
+                            <i data-lucide="type" class="w-5 h-5 mr-2"></i>
+                            Elementos de Texto
+                        </h4>
+                        <div class="space-y-2 text-sm">
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;h1&gt;...&lt;/h1&gt;</code> até <code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;h6&gt;</code> - Hierarquia de títulos</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;p&gt;</code> - Parágrafos</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;strong&gt;</code> e <code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;b&gt;</code> - Texto em negrito</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;em&gt;</code> e <code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;i&gt;</code> - Texto em itálico</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;mark&gt;</code> - Texto destacado</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;small&gt;</code> - Texto menor</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;sub&gt;</code> e <code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;sup&gt;</code> - Sobrescrito/subscrito</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Página HTML5 Semântica&lt;/title&gt;
+    &lt;meta name="description" content="Exemplo de HTML5 semântico"&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Meu Site&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#sobre"&gt;Sobre&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contato"&gt;Contato&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section id="home"&gt;
+            &lt;h2&gt;Seja Bem-vindo&lt;/h2&gt;
+            &lt;p&gt;Este é um &lt;strong&gt;exemplo&lt;/strong&gt; de página HTML5 semântica.&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section id="sobre"&gt;
+            &lt;h2&gt;Sobre Nós&lt;/h2&gt;
+            &lt;article&gt;
+                &lt;h3&gt;Nossa História&lt;/h3&gt;
+                &lt;p&gt;Conteúdo do artigo...&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;aside&gt;
+        &lt;h3&gt;Links Úteis&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Link 1&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Link 2&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/aside&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2024 Meu Site. Todos os direitos reservados.&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+            </section>
+
+            <!-- Formulários HTML5 Avançados -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="form-input" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Formulários HTML5: Validação e Novos Inputs</h2>
+                        <p class="text-gray-600">Formulários modernos com validação nativa, novos tipos de input e acessibilidade.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Novos Tipos de Input -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="input" class="w-5 h-5 mr-2"></i>
+                            Novos Tipos de Input HTML5
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">email</code>
+                                <span>Validação de email</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">url</code>
+                                <span>Validação de URL</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">tel</code>
+                                <span>Número de telefone</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">number</code>
+                                <span>Números com step/min/max</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">date</code>
+                                <span>Seletor de data</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">color</code>
+                                <span>Seletor de cor</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <code class="bg-purple-200 px-2 py-1 rounded text-xs">range</code>
+                                <span>Slider numérico</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Validação HTML5 -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-lg border border-indigo-200">
+                        <h4 class="font-bold text-indigo-800 mb-3 flex items-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>
+                            Validação Nativa HTML5
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div><code class="bg-indigo-200 px-2 py-1 rounded text-xs">required</code> - Campo obrigatório</div>
+                            <div><code class="bg-indigo-200 px-2 py-1 rounded text-xs">minlength/maxlength</code> - Comprimento mínimo/máximo</div>
+                            <div><code class="bg-indigo-200 px-2 py-1 rounded text-xs">min/max</code> - Valores mínimo/máximo</div>
+                            <div><code class="bg-indigo-200 px-2 py-1 rounded text-xs">pattern</code> - Regex personalizado</div>
+                            <div><code class="bg-indigo-200 px-2 py-1 rounded text-xs">novalidate</code> - Desabilitar validação</div>
+                            <div><code class="bg-indigo-200 px-2 py-1 rounded text-xs">:valid/:invalid</code> - Pseudo-classes CSS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-html">&lt;form action="/submit" method="post" novalidate&gt;
+    &lt;!-- Input básico com validação --&gt;
+    &lt;div&gt;
+        &lt;label for="nome"&gt;Nome Completo:*&lt;/label&gt;
+        &lt;input type="text" id="nome" name="nome" required minlength="2" maxlength="50"&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Email com validação automática --&gt;
+    &lt;div&gt;
+        &lt;label for="email"&gt;Email:*&lt;/label&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+    &lt;/div&gt;
+
+    &lt;!-- URL --&gt;
+    &lt;div&gt;
+        &lt;label for="website"&gt;Website:&lt;/label&gt;
+        &lt;input type="url" id="website" name="website" placeholder="https://"&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Número com restrições --&gt;
+    &lt;div&gt;
+        &lt;label for="idade"&gt;Idade:*&lt;/label&gt;
+        &lt;input type="number" id="idade" name="idade" required min="18" max="120"&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Data --&gt;
+    &lt;div&gt;
+        &lt;label for="nascimento"&gt;Data de Nascimento:*&lt;/label&gt;
+        &lt;input type="date" id="nascimento" name="nascimento" required&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Range slider --&gt;
+    &lt;div&gt;
+        &lt;label for="satisfacao"&gt;Satisfação (0-10):&lt;/label&gt;
+        &lt;input type="range" id="satisfacao" name="satisfacao" min="0" max="10" value="5"&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Select com validação --&gt;
+    &lt;div&gt;
+        &lt;label for="pais"&gt;País:*&lt;/label&gt;
+        &lt;select id="pais" name="pais" required&gt;
+            &lt;option value=""&gt;Selecione...&lt;/option&gt;
+            &lt;option value="br"&gt;Brasil&lt;/option&gt;
+            &lt;option value="us"&gt;Estados Unidos&lt;/option&gt;
+            &lt;option value="pt"&gt;Portugal&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Textarea --&gt;
+    &lt;div&gt;
+        &lt;label for="mensagem"&gt;Mensagem:*&lt;/label&gt;
+        &lt;textarea id="mensagem" name="mensagem" required minlength="10"&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Checkbox e Radio --&gt;
+    &lt;div&gt;
+        &lt;label&gt;&lt;input type="checkbox" name="newsletter" value="yes"&gt; Receber newsletter&lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;Gênero:*&lt;/legend&gt;
+            &lt;label&gt;&lt;input type="radio" name="genero" value="m" required&gt; Masculino&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="genero" value="f" required&gt; Feminino&lt;/label&gt;
+            &lt;label&gt;&lt;input type="radio" name="genero" value="o" required&gt; Outro&lt;/label&gt;
+        &lt;/fieldset&gt;
+    &lt;/div&gt;
+
+    &lt;button type="submit"&gt;Enviar Formulário&lt;/button&gt;
+    &lt;button type="reset"&gt;Limpar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                </div>
+            </section>
+
+            <!-- Multimídia HTML5 -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="play-circle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Multimídia HTML5: Áudio, Vídeo e Canvas</h2>
+                        <p class="text-gray-600">Elementos nativos para mídia, gráficos vetoriais e interatividade avançada.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Elemento Video -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-3 flex items-center">
+                            <i data-lucide="video" class="w-5 h-5 mr-2"></i>
+                            Elemento &lt;video&gt;
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">src</code> - URL do vídeo</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">controls</code> - Controles do player</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">autoplay</code> - Reprodução automática</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">loop</code> - Reprodução em loop</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">muted</code> - Iniciar sem som</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">poster</code> - Imagem de capa</div>
+                            <div><code class="bg-green-200 px-2 py-1 rounded text-xs">&lt;source&gt;</code> - Múltiplos formatos</div>
+                        </div>
+                    </div>
+
+                    <!-- Elemento Audio -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="music" class="w-5 h-5 mr-2"></i>
+                            Elemento &lt;audio&gt;
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div><code class="bg-blue-200 px-2 py-1 rounded text-xs">src</code> - URL do áudio</div>
+                            <div><code class="bg-blue-200 px-2 py-1 rounded text-xs">controls</code> - Controles do player</div>
+                            <div><code class="bg-blue-200 px-2 py-1 rounded text-xs">preload</code> - Pré-carregamento</div>
+                            <div><code class="bg-blue-200 px-2 py-1 rounded text-xs">volume</code> - Controle de volume</div>
+                            <div><code class="bg-blue-200 px-2 py-1 rounded text-xs">&lt;source&gt;</code> - Fallbacks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-html">&lt;!-- Vídeo responsivo --&gt;
+&lt;video controls poster="capa.jpg" preload="metadata" style="max-width: 100%;"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+    &lt;source src="video.ogv" type="video/ogg"&gt;
+    Seu navegador não suporta o elemento video.
+&lt;/video&gt;
+
+&lt;!-- Áudio com controles --&gt;
+&lt;audio controls preload="none"&gt;
+    &lt;source src="musica.mp3" type="audio/mpeg"&gt;
+    &lt;source src="musica.ogg" type="audio/ogg"&gt;
+    Seu navegador não suporta o elemento audio.
+&lt;/audio&gt;
+
+&lt;!-- Canvas para gráficos --&gt;
+&lt;canvas id="myCanvas" width="400" height="200" style="border: 1px solid #ccc;"&gt;
+    Seu navegador não suporta Canvas.
+&lt;/canvas&gt;
+
+&lt;!-- SVG inline --&gt;
+&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
+    &lt;circle cx="50" cy="50" r="40" fill="blue" /&gt;
+    &lt;text x="50" y="55" text-anchor="middle" fill="white"&gt;SVG&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+                </div>
+            </section>
+
+            <!-- APIs HTML5 -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">APIs HTML5: Geolocation, Web Storage e Mais</h2>
+                        <p class="text-gray-600">APIs nativas do navegador para funcionalidades interativas avançadas.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Web Storage API -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+                        <h4 class="font-bold text-orange-800 mb-3 flex items-center">
+                            <i data-lucide="database" class="w-5 h-5 mr-2"></i>
+                            Web Storage API
+                        </h4>
+                        <div class="space-y-2 text-sm">
+                            <div><code class="bg-orange-200 px-2 py-1 rounded text-xs">localStorage</code> - Armazenamento persistente</div>
+                            <div><code class="bg-orange-200 px-2 py-1 rounded text-xs">sessionStorage</code> - Armazenamento por sessão</div>
+                            <div><code class="bg-orange-200 px-2 py-1 rounded text-xs">setItem()</code> - Salvar dados</div>
+                            <div><code class="bg-orange-200 px-2 py-1 rounded text-xs">getItem()</code> - Recuperar dados</div>
+                            <div><code class="bg-orange-200 px-2 py-1 rounded text-xs">StorageEvent</code> - Eventos de mudança</div>
+                        </div>
+                    </div>
+
+                    <!-- Geolocation API -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-3 flex items-center">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-2"></i>
+                            Geolocation API
+                        </h4>
+                        <div class="space-y-2 text-sm">
+                            <div><code class="bg-yellow-200 px-2 py-1 rounded text-xs">getCurrentPosition()</code> - Posição atual</div>
+                            <div><code class="bg-yellow-200 px-2 py-1 rounded text-xs">watchPosition()</code> - Rastreamento contínuo</div>
+                            <div><code class="bg-yellow-200 px-2 py-1 rounded text-xs">clearWatch()</code> - Parar rastreamento</div>
+                            <div><code class="bg-yellow-200 px-2 py-1 rounded text-xs">enableHighAccuracy</code> - Alta precisão</div>
+                            <div><code class="bg-yellow-200 px-2 py-1 rounded text-xs">Coordinates</code> - Objeto de coordenadas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-javascript">// Web Storage API
+const usuario = {
+    nome: 'João Silva',
+    email: 'joao@email.com',
+    ultimoAcesso: new Date().toISOString()
+};
+
+localStorage.setItem('usuarioLogado', JSON.stringify(usuario));
+const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado'));
+
+// Geolocation API
+function obterLocalizacao() {
+    if (!navigator.geolocation) {
+        console.error('Geolocalização não suportada');
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            console.log('Latitude:', position.coords.latitude);
+            console.log('Longitude:', position.coords.longitude);
+        },
+        (error) => console.error('Erro:', error.message)
+    );
+}</code></pre>
+                </div>
+            </section>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-16 bg-gradient-to-r from-red-50 to-red-50 rounded-lg p-8 border border-red-200">
+            <div class="flex justify-between items-center mb-6">
+                <div class="text-center flex-1">
+                    <div class="flex items-center justify-center mb-2">
+                        <div class="bg-gradient-to-r from-red-600 to-red-500 p-2 rounded-lg mr-3">
+                            <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900">Santos Tech</div>
+                            <div class="text-sm text-gray-600">Tecnologia & Inovação</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">
+                        Parabéns por completar o <strong>Módulo 1: Fundamentos da Web</strong>! Você agora tem uma base sólida em HTML, CSS, JavaScript básico e tecnologias modernas da web.
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i>
+                    Fim do Módulo 1
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn btn-secondary">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Revisar Conceitos
+                    </button>
+                    <button class="btn btn-primary">
+                        Próximo Módulo
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

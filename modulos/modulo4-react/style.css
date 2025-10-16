@@ -1,0 +1,381 @@
+/* Estilos específicos do Módulo 4 - React */
+
+/* Animações */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-left {
+    animation: slideInFromLeft 0.6s ease-out;
+}
+
+.animate-slide-right {
+    animation: slideInFromRight 0.6s ease-out;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #61dafb 0%, #21a3c4 100%);
+    color: white;
+}
+
+/* Interactive Cards */
+.interactive-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.interactive-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(97, 218, 251, 0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.interactive-card:hover::before {
+    opacity: 1;
+}
+
+.interactive-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* React Demo Containers */
+.react-demo {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    min-height: 300px;
+    position: relative;
+}
+
+.code-playground {
+    background: #282c34;
+    color: #61dafb;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    min-height: 200px;
+    border: 1px solid #61dafb;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    position: relative;
+}
+
+.code-playground .copy-btn {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    background: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    z-index: 10;
+}
+
+.code-playground .copy-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Component Showcase */
+.component-showcase {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+/* Demo Section */
+.demo-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: var(--radius-lg);
+}
+
+/* Feature Grid */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* State Demo */
+.state-demo {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+}
+
+/* Hook Explanation */
+.hook-explanation {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    margin: 1rem 0;
+}
+
+/* Routing Demo */
+.routing-demo {
+    background: #1a1a1a;
+    color: #61dafb;
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* Progress Indicator */
+.progress-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    position: relative;
+    margin: 0 auto;
+    transition: background 0.5s ease;
+}
+
+.progress-circle::before {
+    content: '';
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.progress-circle span {
+    position: relative;
+    z-index: 1;
+    font-size: 0.875rem;
+}
+
+/* Form Elements */
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    background: white;
+    transition: var(--transition-fast);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--info-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+    background: var(--light-bg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .interactive-card {
+        margin-bottom: 1rem;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .react-demo {
+        padding: 1.5rem;
+        min-height: 250px;
+    }
+
+    .code-playground {
+        font-size: 0.8rem;
+        padding: 0.75rem;
+    }
+
+    .component-showcase {
+        padding: 1.5rem;
+    }
+
+    .routing-demo {
+        padding: 1.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Syntax Highlighting */
+pre[class*="language-"] {
+    background: #282c34 !important;
+    color: #61dafb !important;
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    overflow-x: auto;
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 1rem 0;
+    border: 1px solid #61dafb;
+}
+
+code {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 0.125rem 0.25rem;
+    border-radius: var(--radius-sm);
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 0.875em;
+}
+
+/* Custom Scrollbars */
+.code-playground::-webkit-scrollbar,
+.routing-demo::-webkit-scrollbar {
+    width: 6px;
+}
+
+.code-playground::-webkit-scrollbar-track,
+.routing-demo::-webkit-scrollbar-track {
+    background: #334155;
+    border-radius: 3px;
+}
+
+.code-playground::-webkit-scrollbar-thumb,
+.routing-demo::-webkit-scrollbar-thumb {
+    background: #61dafb;
+    border-radius: 3px;
+}
+
+.code-playground::-webkit-scrollbar-thumb:hover,
+.routing-demo::-webkit-scrollbar-thumb:hover {
+    background: #4fc3f7;
+}
+
+/* Focus Styles */
+.interactive-card:focus-within,
+.react-demo:focus-within,
+.code-playground:focus-within {
+    outline: 2px solid #61dafb;
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .interactive-card {
+        break-inside: avoid;
+    }
+
+    .react-demo {
+        background: white !important;
+        border: 1px solid #ccc !important;
+    }
+
+    .code-playground {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #ccc !important;
+    }
+
+    .component-showcase {
+        background: #f0f0f0 !important;
+        color: black !important;
+    }
+}

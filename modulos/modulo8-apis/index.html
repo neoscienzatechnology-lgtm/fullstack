@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>APIs RESTful - Arquitetura e Boas Práticas</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .api-endpoint {
+            background: white;
+            border: 2px solid #a855f7;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .endpoint-method {
+            background: #a855f7;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        .http-status {
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .status-200 { background: #dcfce7; color: #166534; }
+        .status-201 { background: #dbeafe; color: #1e40af; }
+        .status-400 { background: #fef3c7; color: #92400e; }
+        .status-404 { background: #fee2e2; color: #991b1b; }
+
+        .api-response {
+            background: #0f172a;
+            color: #4ade80;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-family: 'Fira Code', monospace;
+            white-space: pre-wrap;
+            min-height: 150px;
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body class="animate-fade-in">
+    <!-- Hero Section -->
+    <section class="hero-section py-16 px-8 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white/20 p-3 rounded-full mr-4">
+                    <i data-lucide="globe" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl font-bold">APIs RESTful</h1>
+            </div>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Construa APIs robustas seguindo os princípios REST: recursos, métodos HTTP, status codes, versionamento e documentação.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="server" class="w-4 h-4 inline mr-2"></i>
+                    REST Principles
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="file-text" class="w-4 h-4 inline mr-2"></i>
+                    HTTP Methods
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="settings" class="w-4 h-4 inline mr-2"></i>
+                    Status Codes
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="layers" class="w-4 h-4 inline mr-2"></i>
+                    Versionamento
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold">Seu Progresso no Módulo</h2>
+                <span class="text-sm text-gray-600 progress-text">Seção 1 de 8</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full w-1/8 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="space-y-12">
+            <!-- Princípios REST -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="book-open" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Princípios REST</h2>
+                        <p class="text-gray-600">Representational State Transfer: arquitetura stateless, recursos, operações uniformes.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Stateless -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="minus" class="w-5 h-5 mr-2"></i>
+                            Stateless (Sem Estado)
+                        </h4>
+                        <ul class="text-purple-700 space-y-2 text-sm">
+                            <li>• Cada requisição é independente</li>
+                            <li>• Servidor não mantém estado do cliente</li>
+                            <li>• Autenticação em cada requisição</li>
+                            <li>• Escalabilidade horizontal</li>
+                        </ul>
+                    </div>
+
+                    <!-- Recursos -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="box" class="w-5 h-5 mr-2"></i>
+                            Recursos (Resources)
+                        </h4>
+                        <ul class="text-blue-700 space-y-2 text-sm">
+                            <li>• URLs representam recursos</li>
+                            <li>• Nomes no plural: /users, /products</li>
+                            <li>• Identificadores únicos: /users/123</li>
+                            <li>• Relacionamentos: /users/123/posts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- REST Constraints -->
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg p-8 border border-purple-200">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="check-square" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        As 6 Constraints REST
+                    </h4>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="network" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Client-Server</h5>
+                            <p class="text-sm text-gray-600">Separação clara entre cliente e servidor</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="minus" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Stateless</h5>
+                            <p class="text-sm text-gray-600">Não mantém estado entre requisições</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="database" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Cacheable</h5>
+                            <p class="text-sm text-gray-600">Respostas podem ser armazenadas em cache</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="layers" class="w-6 h-6 text-yellow-600"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Layered System</h5>
+                            <p class="text-sm text-gray-600">Arquitetura em camadas intermediárias</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="code" class="w-6 h-6 text-red-600"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Code on Demand</h5>
+                            <p class="text-sm text-gray-600">Código executado no cliente (opcional)</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="globe" class="w-6 h-6 text-indigo-600"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Uniform Interface</h5>
+                            <p class="text-sm text-gray-600">Interface uniforme entre componentes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Métodos HTTP -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="send" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Métodos HTTP</h2>
+                        <p class="text-gray-600">Operações CRUD mapeadas para métodos HTTP: GET, POST, PUT, PATCH, DELETE.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- GET -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-blue-500 text-white px-2 py-1 rounded text-xs font-bold">GET</span>
+                            <i data-lucide="eye" class="w-5 h-5 text-blue-600"></i>
+                        </div>
+                        <h4 class="font-bold text-blue-800 mb-2">Buscar Dados</h4>
+                        <ul class="text-blue-700 text-sm space-y-1">
+                            <li>• Listar recursos</li>
+                            <li>• Buscar por ID</li>
+                            <li>• Filtros/query</li>
+                            <li>• Cacheável</li>
+                        </ul>
+                    </div>
+
+                    <!-- POST -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-green-500 text-white px-2 py-1 rounded text-xs font-bold">POST</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-green-600"></i>
+                        </div>
+                        <h4 class="font-bold text-green-800 mb-2">Criar Recurso</h4>
+                        <ul class="text-green-700 text-sm space-y-1">
+                            <li>• Novo item</li>
+                            <li>• Body com dados</li>
+                            <li>• Retorna novo ID</li>
+                            <li>• Status 201</li>
+                        </ul>
+                    </div>
+
+                    <!-- PUT -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-orange-500 text-white px-2 py-1 rounded text-xs font-bold">PUT</span>
+                            <i data-lucide="edit" class="w-5 h-5 text-orange-600"></i>
+                        </div>
+                        <h4 class="font-bold text-orange-800 mb-2">Atualizar Completo</h4>
+                        <ul class="text-orange-700 text-sm space-y-1">
+                            <li>• Substituir recurso</li>
+                            <li>• Body completo</li>
+                            <li>• Idempotente</li>
+                            <li>• Status 200/204</li>
+                        </ul>
+                    </div>
+
+                    <!-- DELETE -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg border border-red-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-red-500 text-white px-2 py-1 rounded text-xs font-bold">DELETE</span>
+                            <i data-lucide="trash" class="w-5 h-5 text-red-600"></i>
+                        </div>
+                        <h4 class="font-bold text-red-800 mb-2">Remover Recurso</h4>
+                        <ul class="text-red-700 text-sm space-y-1">
+                            <li>• Excluir item</li>
+                            <li>• Não tem body</li>
+                            <li>• Idempotente</li>
+                            <li>• Status 204</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- API Endpoints Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full bg-white border border-gray-200 rounded-lg">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Recurso</th>
+                                <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Método</th>
+                                <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Endpoint</th>
+                                <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Descrição</th>
+                                <th class="px-4 py-3 text-left text-sm font-semibold text-gray-900">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-900">Usuários</td>
+                                <td><span class="endpoint-method">GET</span></td>
+                                <td class="px-4 py-3 text-sm font-mono text-gray-900">/api/users</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">Listar todos os usuários</td>
+                                <td><span class="http-status status-200">200</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-900">Usuários</td>
+                                <td><span class="endpoint-method">POST</span></td>
+                                <td class="px-4 py-3 text-sm font-mono text-gray-900">/api/users</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">Criar novo usuário</td>
+                                <td><span class="http-status status-201">201</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-900">Usuários</td>
+                                <td><span class="endpoint-method">GET</span></td>
+                                <td class="px-4 py-3 text-sm font-mono text-gray-900">/api/users/:id</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">Buscar usuário específico</td>
+                                <td><span class="http-status status-200">200</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-900">Usuários</td>
+                                <td><span class="endpoint-method">PUT</span></td>
+                                <td class="px-4 py-3 text-sm font-mono text-gray-900">/api/users/:id</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">Atualizar usuário completo</td>
+                                <td><span class="http-status status-200">200</span></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 text-sm text-gray-900">Usuários</td>
+                                <td><span class="endpoint-method">DELETE</span></td>
+                                <td class="px-4 py-3 text-sm font-mono text-gray-900">/api/users/:id</td>
+                                <td class="px-4 py-3 text-sm text-gray-600">Remover usuário</td>
+                                <td><span class="http-status status-204">204</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Status Codes -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="hash" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Códigos de Status HTTP</h2>
+                        <p class="text-gray-600">Respostas padronizadas que indicam o resultado das operações da API.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- 2xx Success -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-3">2xx - Sucesso</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-green-700">200 OK</span>
+                                <span class="font-mono text-xs">Sucesso</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-green-700">201 Created</span>
+                                <span class="font-mono text-xs">Criado</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-green-700">204 No Content</span>
+                                <span class="font-mono text-xs">Sem conteúdo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3xx Redirection -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3">3xx - Redirecionamento</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">301 Moved</span>
+                                <span class="font-mono text-xs">Movido permanentemente</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">302 Found</span>
+                                <span class="font-mono text-xs">Encontrado</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-blue-700">304 Not Modified</span>
+                                <span class="font-mono text-xs">Não modificado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4xx Client Error -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-3">4xx - Erro do Cliente</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">400 Bad Request</span>
+                                <span class="font-mono text-xs">Requisição inválida</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">401 Unauthorized</span>
+                                <span class="font-mono text-xs">Não autorizado</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-yellow-700">404 Not Found</span>
+                                <span class="font-mono text-xs">Não encontrado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5xx Server Error -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-800 mb-3">5xx - Erro do Servidor</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-red-700">500 Internal Error</span>
+                                <span class="font-mono text-xs">Erro interno</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-red-700">502 Bad Gateway</span>
+                                <span class="font-mono text-xs">Gateway inválido</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-red-700">503 Unavailable</span>
+                                <span class="font-mono text-xs">Indisponível</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="test-tube" class="w-5 h-5 mr-2 text-orange-600"></i>
+                        Testador de Status Codes
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Selecione um código:</h5>
+                            <select id="statusCode" class="form-input form-select mb-4">
+                                <option value="200">200 - OK (Sucesso)</option>
+                                <option value="201">201 - Created (Criado)</option>
+                                <option value="204">204 - No Content (Sem conteúdo)</option>
+                                <option value="400">400 - Bad Request (Requisição inválida)</option>
+                                <option value="401">401 - Unauthorized (Não autorizado)</option>
+                                <option value="404">404 - Not Found (Não encontrado)</option>
+                                <option value="500">500 - Internal Server Error (Erro interno)</option>
+                            </select>
+
+                            <button onclick="testStatusCode()" class="btn btn-primary w-full">
+                                <i data-lucide="send" class="w-4 h-4 mr-2"></i>
+                                Testar Resposta
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resposta da API:</h5>
+                            <div id="statusResponse" class="api-response">
+&gt; Selecione um código de status e teste a resposta...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Versionamento e Documentação -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-teal-500 to-teal-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="git-branch" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Versionamento e Documentação</h2>
+                        <p class="text-gray-600">Manter compatibilidade backward e documentar APIs com Swagger/OpenAPI.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Versionamento -->
+                    <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-lg border border-teal-200">
+                        <h4 class="font-bold text-teal-800 mb-3 flex items-center">
+                            <i data-lucide="tag" class="w-5 h-5 mr-2"></i>
+                            Estratégias de Versionamento
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <strong class="text-teal-700">URI Versioning:</strong>
+                                <code class="bg-teal-200 px-1 rounded text-xs">/api/v1/users</code>
+                            </div>
+                            <div>
+                                <strong class="text-teal-700">Header Versioning:</strong>
+                                <code class="bg-teal-200 px-1 rounded text-xs">Accept: application/vnd.api.v1+json</code>
+                            </div>
+                            <div>
+                                <strong class="text-teal-700">Media Type Versioning:</strong>
+                                <code class="bg-teal-200 px-1 rounded text-xs">Content-Type: application/vnd.api.v2+json</code>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documentação -->
+                    <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-lg border border-cyan-200">
+                        <h4 class="font-bold text-cyan-800 mb-3 flex items-center">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2"></i>
+                            Documentação com OpenAPI
+                        </h4>
+                        <pre class="text-sm text-cyan-700">openapi: 3.0.0
+info:
+  title: Minha API
+  version: 1.0.0
+
+paths:
+  /users:
+    get:
+      summary: Lista usuários
+      responses:
+        '200':
+          description: Lista de usuários
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'</pre>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="book" class="w-5 h-5 mr-2 text-teal-600"></i>
+                        API Documentation Generator
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Endpoint para documentar:</h5>
+                            <div class="space-y-3">
+                                <input id="endpointPath" type="text" placeholder="/api/users" class="form-input" value="/api/users">
+                                <select id="endpointMethod" class="form-input form-select">
+                                    <option value="GET">GET - Buscar dados</option>
+                                    <option value="POST">POST - Criar recurso</option>
+                                    <option value="PUT">PUT - Atualizar recurso</option>
+                                    <option value="DELETE">DELETE - Remover recurso</option>
+                                </select>
+                                <textarea id="endpointDesc" placeholder="Descrição do endpoint..." class="form-input h-20 resize-none" rows="3">Endpoint para gerenciar usuários da aplicação</textarea>
+                            </div>
+
+                            <button onclick="generateDocs()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="file-text" class="w-4 h-4 mr-2"></i>
+                                Gerar Documentação
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Documentação OpenAPI:</h5>
+                            <div id="apiDocs" class="api-response">
+&gt; Configure o endpoint e gere a documentação...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-16 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-8 border border-gray-200">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i>
+                    Módulo Anterior
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn btn-secondary">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Revisar Conceitos
+                    </button>
+                    <button class="btn btn-primary">
+                        Próximo Módulo
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

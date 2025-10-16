@@ -1,0 +1,76 @@
+/* Melhorar legibilidade no Módulo 1 */
+.quiz-question {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin: 1rem 0;
+    border: 1px solid #e2e8f0;
+    color: #1a1a1a; /* Texto preto sólido */
+}
+
+.quiz-option {
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    color: #374151; /* Texto cinza escuro */
+    font-weight: 500;
+}
+
+.quiz-option:hover {
+    background: #f1f5f9;
+    color: #1a1a1a; /* Preto sólido no hover */
+}
+
+/* Melhorar código e elementos técnicos */
+.code-block {
+    position: relative;
+    margin: 1rem 0;
+}
+
+.code-block .copy-btn {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
+    background: rgba(0, 0, 0, 0.7); /* Fundo mais escuro */
+    border: none;
+    color: white;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Melhorar elementos de demonstração */
+.demo-section {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.interactive-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    color: #1a1a1a; /* Texto preto sólido nos cards */
+}
+
+.interactive-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Melhorar textos em elementos de demonstração */
+.demo-section h4, .demo-section h5 {
+    color: #1a1a1a; /* Preto sólido para headings */
+    font-weight: 600;
+}
+
+.demo-section p {
+    color: #374151; /* Cinza escuro para parágrafos */
+}
+
+/* Melhorar botões de demonstração */
+.demo-section button {
+    font-weight: 600;
+    color: #ffffff; /* Texto branco nos botões */
+}

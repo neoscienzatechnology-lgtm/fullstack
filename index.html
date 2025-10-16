@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Santos Tech - Apostila Fullstack Interativa</title>
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/santos-branding.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .nav-link.active {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .dark-theme {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #374151;
+        }
+
+        .dark-theme body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .dark-theme .sidebar {
+            background: linear-gradient(180deg, #0f172a 0%, #0a0f1c 100%);
+        }
+
+        .dark-theme .nav-link {
+            color: var(--text-secondary);
+        }
+
+        .dark-theme .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .dark-theme .breadcrumb {
+            color: var(--text-secondary);
+        }
+
+        .dark-theme .breadcrumb a {
+            color: var(--text-muted);
+        }
+
+        .dark-theme .breadcrumb a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Animações */
+        .content-animate {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Notificações */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 4px solid #10b981;
+        }
+
+        .notification.error {
+            border-left: 4px solid #ef4444;
+        }
+
+        .notification.info {
+            border-left: 4px solid #3b82f6;
+        }
+
+        /* Dropdown settings */
+        #settings-dropdown {
+            transform: translateY(-10px);
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+
+        #settings-dropdown:not(.hidden) {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Rainbow mode */
+        .rainbow-mode {
+            animation: rainbow 2s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        /* Mobile menu */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+
+        /* Melhorar legibilidade geral */
+        .breadcrumb {
+            color: #6b7280; /* Cinza médio mais legível */
+        }
+
+        .breadcrumb a {
+            color: #374151; /* Links mais escuros */
+        }
+
+        .breadcrumb a:hover {
+            color: #1a1a1a; /* Preto sólido no hover */
+        }
+
+        /* SIDEBAR - MELHOR LEGIBILIDADE */
+        .sidebar {
+            background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+            color: #ffffff;
+        }
+
+        /* Links do menu principal */
+        .sidebar .nav-link {
+            color: #f1f5f9 !important; /* Branco quase puro */
+            font-weight: 600 !important; /* Negrito para melhor legibilidade */
+            font-size: 0.95rem !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .sidebar .nav-link:hover {
+            color: #ffffff !important; /* Branco puro no hover */
+            background: rgba(255, 255, 255, 0.15) !important; /* Fundo mais visível */
+            transform: translateX(4px) !important; /* Pequena animação */
+        }
+
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #d32f2f 0%, #ff3b3b 100%) !important; /* Gradiente vermelho da Santos Tech */
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3) !important;
+        }
+
+        /* Nomes dos módulos */
+        .sidebar .nav-link .font-medium {
+            color: #ffffff !important; /* Branco puro para nomes */
+            font-weight: 700 !important; /* Extra negrito */
+            font-size: 0.95rem !important;
+        }
+
+        /* Descrições dos módulos */
+        .sidebar .nav-link .text-xs.opacity-70 {
+            color: #cbd5e1 !important; /* Cinza claro mas legível */
+            opacity: 1 !important; /* Remover opacidade que deixa apagado */
+            font-weight: 500 !important;
+            font-size: 0.8rem !important;
+        }
+
+        /* Indicadores de status (bolinhas) */
+        .sidebar .status-indicator {
+            border: 2px solid rgba(255, 255, 255, 0.3) !important; /* Bordas mais visíveis */
+        }
+
+        .sidebar .status-indicator.bg-green-400 {
+            background: #10b981 !important; /* Verde mais vibrante */
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5) !important;
+        }
+
+        .sidebar .status-indicator.bg-yellow-400 {
+            background: #f59e0b !important; /* Amarelo mais vibrante */
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.5) !important;
+        }
+
+        /* Títulos das seções */
+        .sidebar h3 {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 0.9rem !important;
+        }
+
+        /* Texto da barra de progresso */
+        .sidebar .text-sm.font-medium {
+            color: #e2e8f0 !important;
+            font-weight: 600 !important;
+        }
+
+        .sidebar .text-sm.font-bold {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+
+        /* Fundo da barra de progresso */
+        .sidebar .bg-white\/20 {
+            background: rgba(255, 255, 255, 0.25) !important; /* Mais visível */
+        }
+
+        /* Mensagem de progresso */
+        .sidebar .opacity-75 {
+            color: #cbd5e1 !important;
+            opacity: 1 !important; /* Remover opacidade */
+            font-weight: 500 !important;
+        }
+
+        /* Recursos extras */
+        .sidebar .text-gray-300 {
+            color: #d1d5db !important; /* Cinza claro mas legível */
+        }
+
+        /* CORREÇÃO FINAL - LEGIBILIDADE TOTAL */
+        .sidebar .nav-link div:last-child {
+            color: #cbd5e1 !important; /* Descrições dos módulos */
+            opacity: 1 !important;
+            font-weight: 500 !important;
+        }
+
+        /* Garantir que nenhum texto do sidebar tenha opacidade baixa */
+        .sidebar * {
+            opacity: 1 !important;
+        }
+
+        /* Especificamente as classes de opacidade do Tailwind */
+        .sidebar .opacity-70,
+        .sidebar .opacity-75,
+        .sidebar .text-xs.opacity-70 {
+            opacity: 1 !important;
+            color: #cbd5e1 !important;
+        }
+
+        /* Melhorar ainda mais os nomes dos módulos */
+        .sidebar .nav-link div:first-child {
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 0.95rem !important;
+        }
+
+        /* Destaque especial para o módulo ativo */
+        .sidebar .nav-link.active div:first-child {
+            color: #ffffff !important;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5) !important;
+        }
+
+        .sidebar .nav-link.active div:last-child {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-red-600 via-red-500 to-red-700 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-r from-red-600 to-red-500 p-2 rounded-lg">
+                        <img src="logo (1).svg" alt="Santos Tech Logo" class="w-6 h-6">
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">Santos Tech</h1>
+                        <p class="text-xs opacity-75">Apostila Fullstack</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center space-x-4">
+                    <!-- Progress -->
+                    <div class="hidden md:flex items-center space-x-2 bg-white/10 px-3 py-1 rounded-full">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        <span class="text-sm font-medium" id="overall-progress">0%</span>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg hover:bg-white/10 transition-colors" title="Alternar tema">
+                        <i data-lucide="moon" class="w-5 h-5"></i>
+                    </button>
+
+                    <!-- Settings -->
+                    <div class="relative">
+                        <button id="settings-btn" class="p-2 rounded-lg hover:bg-white/10 transition-colors" title="Configurações">
+                            <i data-lucide="settings" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Settings Dropdown -->
+                        <div id="settings-dropdown" class="absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl border border-gray-200 p-4 hidden z-50">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center">
+                                <i data-lucide="settings" class="w-4 h-4 mr-2"></i>
+                                Configurações
+                            </h3>
+
+                            <div class="space-y-4">
+                                <!-- Animation Speed -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Velocidade das Animações</label>
+                                    <select id="animation-speed" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="off">Desligado</option>
+                                        <option value="slow">Lento</option>
+                                        <option value="normal" selected>Normal</option>
+                                        <option value="fast">Rápido</option>
+                                    </select>
+                                </div>
+
+                                <!-- Font Size -->
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tamanho da Fonte</label>
+                                    <select id="font-size" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="small">Pequeno</option>
+                                        <option value="medium" selected>Médio</option>
+                                        <option value="large">Grande</option>
+                                    </select>
+                                </div>
+
+                                <!-- Toggles -->
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="notifications" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Notificações</span>
+                                    </label>
+
+                                    <label class="flex items-center">
+                                        <input type="checkbox" id="auto-save" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Salvamento automático</span>
+                                    </label>
+                                </div>
+
+                                <!-- Actions -->
+                                <div class="border-t pt-4 space-y-2">
+                                    <button id="reset-progress" class="w-full px-3 py-2 text-sm bg-red-50 text-red-700 rounded-md hover:bg-red-100 transition-colors">
+                                        <i data-lucide="rotate-ccw" class="w-4 h-4 inline mr-2"></i>
+                                        Resetar Progresso
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar w-80 min-h-screen text-white shadow-xl">
+            <div class="p-6">
+                <!-- Logo -->
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-red-600 to-red-500 rounded-full mb-4">
+                        <img src="logo (1).svg" alt="Santos Tech Logo" class="w-8 h-8">
+                    </div>
+                    <h2 class="text-lg font-bold">Santos Tech</h2>
+                    <p class="text-xs opacity-75">Tecnologia & Inovação</p>
+                </div>
+
+                <!-- Progress Overview -->
+                <div class="bg-white/10 rounded-lg p-4 mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-sm font-medium">Seu Progresso</span>
+                        <span class="text-sm font-bold" id="total-progress">0%</span>
+                    </div>
+                    <div class="w-full bg-white/20 rounded-full h-2">
+                        <div id="progress-bar" class="bg-gradient-to-r from-red-500 to-red-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p class="text-xs opacity-75 mt-2">Continue aprendendo na Santos Tech! 🚀</p>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="space-y-2 mb-8">
+                    <h3 class="text-white text-sm font-semibold uppercase tracking-wide mb-3 flex items-center">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Módulos do Curso
+                    </h3>
+
+                    <a href="#modulo1" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center group-hover:bg-blue-400 transition-colors">
+                            <i data-lucide="code" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Fundamentos Web</div>
+                            <div class="text-xs opacity-70">HTML, CSS, Layouts</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-green-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo2" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-purple-500 rounded-lg flex items-center justify-center group-hover:bg-purple-400 transition-colors">
+                            <i data-lucide="zap" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Lógica JavaScript</div>
+                            <div class="text-xs opacity-70">Variáveis, Funções, DOM</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo3" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center group-hover:bg-green-400 transition-colors">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">JavaScript Avançado</div>
+                            <div class="text-xs opacity-70">ES6+, APIs, Async</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo4" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-cyan-500 rounded-lg flex items-center justify-center group-hover:bg-cyan-400 transition-colors">
+                            <i data-lucide="atom" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">React - Front-End</div>
+                            <div class="text-xs opacity-70">Componentes, Hooks</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo6" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center group-hover:bg-indigo-400 transition-colors">
+                            <i data-lucide="database" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Banco de Dados</div>
+                            <div class="text-xs opacity-70">SQL & NoSQL</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo7" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center group-hover:bg-green-500 transition-colors">
+                            <i data-lucide="server" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Node.js & Express</div>
+                            <div class="text-xs opacity-70">Backend, APIs</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo8" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-pink-500 rounded-lg flex items-center justify-center group-hover:bg-pink-400 transition-colors">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">APIs RESTful</div>
+                            <div class="text-xs opacity-70">HTTP, Status Codes</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo9" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center group-hover:bg-red-400 transition-colors">
+                            <i data-lucide="shield" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Autenticação</div>
+                            <div class="text-xs opacity-70">JWT, OAuth, Segurança</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#modulo10" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center group-hover:bg-teal-400 transition-colors">
+                            <i data-lucide="rocket" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Deploy & DevOps</div>
+                            <div class="text-xs opacity-70">CI/CD, Docker, Cloud</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-yellow-400 rounded-full"></div>
+                    </a>
+
+                    <a href="#exercicios" class="nav-link flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200 group">
+                        <div class="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center group-hover:bg-orange-400 transition-colors">
+                            <i data-lucide="target" class="w-4 h-4"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-medium">Exercícios Práticos</div>
+                            <div class="text-xs opacity-70">Desafios & Gamificação</div>
+                        </div>
+                        <div class="status-indicator w-2 h-2 bg-blue-400 rounded-full"></div>
+                    </a>
+                </nav>
+
+                <!-- Recursos Extras -->
+                <div class="border-t border-gray-700 pt-6">
+                    <h3 class="text-white text-sm font-semibold uppercase tracking-wide mb-3 flex items-center">
+                        <i data-lucide="folder" class="w-4 h-4 mr-2"></i>
+                        Recursos Extras
+                    </h3>
+                    <div class="space-y-2">
+                        <a href="#" id="export-btn" class="flex items-center space-x-3 px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span class="text-sm">Exportar Progresso</span>
+                        </a>
+                        <a href="README.md" class="flex items-center space-x-3 px-4 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
+                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <span class="text-sm">Documentação</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="flex-1 flex flex-col content-animate">
+            <!-- Breadcrumb -->
+            <div class="bg-white border-b border-gray-200 px-6 py-3">
+                <div class="flex items-center space-x-2 text-sm text-gray-600">
+                    <span class="text-blue-600">🏠</span>
+                    <span>Home</span>
+                    <span>/</span>
+                    <span id="current-module" class="font-medium text-gray-900">Fundamentos Web</span>
+                </div>
+            </div>
+
+            <!-- Container do Módulo -->
+            <div class="flex-1">
+                <iframe id="modulo-container" class="w-full h-full border-0"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <!-- Menu Mobile Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden md:hidden">
+        <div class="fixed right-0 top-0 h-full w-80 bg-white shadow-lg">
+            <div class="p-4 border-b">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-semibold">Menu</h2>
+                    <button id="close-mobile-menu" class="p-2 hover:bg-gray-100 rounded">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu content would go here -->
+        </div>
+    </div>
+
+    <!-- Notificações -->
+    <div id="notification-container"></div>
+
+    <script src="assets/js/loadModulo.js"></script>
+    <script>
+        // Inicializar ícones Lucide
+        lucide.createIcons();
+
+        // Sistema de configurações
+        class SettingsManager {
+            constructor() {
+                this.settings = this.loadSettings();
+                this.init();
+            }
+
+            loadSettings() {
+                const defaultSettings = {
+                    theme: 'light',
+                    animationSpeed: 'normal',
+                    fontSize: 'medium',
+                    notifications: true,
+                    autoSave: true
+                };
+
+                const saved = localStorage.getItem('fullstack-academy-settings');
+                return saved ? { ...defaultSettings, ...JSON.parse(saved) } : defaultSettings;
+            }
+
+            saveSettings() {
+                localStorage.setItem('fullstack-academy-settings', JSON.stringify(this.settings));
+            }
+
+            init() {
+                this.applySettings();
+                this.bindEvents();
+            }
+
+            applySettings() {
+                // Tema
+                document.body.classList.toggle('dark-theme', this.settings.theme === 'dark');
+
+                // Velocidade de animação
+                const speedMap = { slow: 2, normal: 1, fast: 0.5, off: 0 };
+                document.documentElement.style.setProperty('--animation-speed', speedMap[this.settings.animationSpeed] || 1);
+
+                // Tamanho da fonte
+                const fontMap = { small: 0.875, medium: 1, large: 1.125 };
+                document.documentElement.style.fontSize = (fontMap[this.settings.fontSize] || 1) + 'rem';
+
+                // Atualizar UI
+                this.updateUI();
+            }
+
+            updateUI() {
+                // Tema toggle icon
+                const themeIcon = document.querySelector('#theme-toggle i');
+                if (themeIcon) {
+                    themeIcon.setAttribute('data-lucide', this.settings.theme === 'dark' ? 'sun' : 'moon');
+                    lucide.createIcons();
+                }
+
+                // Form controls
+                document.getElementById('animation-speed').value = this.settings.animationSpeed;
+                document.getElementById('font-size').value = this.settings.fontSize;
+                document.getElementById('notifications').checked = this.settings.notifications;
+                document.getElementById('auto-save').checked = this.settings.autoSave;
+            }
+
+            bindEvents() {
+                // Tema toggle
+                document.getElementById('theme-toggle').addEventListener('click', () => {
+                    this.settings.theme = this.settings.theme === 'dark' ? 'light' : 'dark';
+                    this.applySettings();
+                    this.saveSettings();
+                    this.showNotification('Tema alterado!', 'success');
+                });
+
+                // Settings dropdown
+                const settingsBtn = document.getElementById('settings-btn');
+                const settingsDropdown = document.getElementById('settings-dropdown');
+
+                settingsBtn.addEventListener('click', () => {
+                    settingsDropdown.classList.toggle('hidden');
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!settingsBtn.contains(e.target) && !settingsDropdown.contains(e.target)) {
+                        settingsDropdown.classList.add('hidden');
+                    }
+                });
+
+                // Settings controls
+                document.getElementById('animation-speed').addEventListener('change', (e) => {
+                    this.settings.animationSpeed = e.target.value;
+                    this.applySettings();
+                    this.saveSettings();
+                });
+
+                document.getElementById('font-size').addEventListener('change', (e) => {
+                    this.settings.fontSize = e.target.value;
+                    this.applySettings();
+                    this.saveSettings();
+                });
+
+                document.getElementById('notifications').addEventListener('change', (e) => {
+                    this.settings.notifications = e.target.checked;
+                    this.saveSettings();
+                });
+
+                document.getElementById('auto-save').addEventListener('change', (e) => {
+                    this.settings.autoSave = e.target.checked;
+                    this.saveSettings();
+                });
+
+                // Reset progress
+                document.getElementById('reset-progress').addEventListener('click', () => {
+                    if (confirm('Tem certeza que deseja resetar todo o progresso?')) {
+                        localStorage.removeItem('fullstack-academy-progress');
+                        location.reload();
+                    }
+                });
+
+                // Export progress
+                document.getElementById('export-btn').addEventListener('click', () => {
+                    const progress = localStorage.getItem('fullstack-academy-progress') || '{}';
+                    const dataStr = JSON.stringify(JSON.parse(progress), null, 2);
+                    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+
+                    const exportFileDefaultName = 'fullstack-academy-progress.json';
+                    const linkElement = document.createElement('a');
+                    linkElement.setAttribute('href', dataUri);
+                    linkElement.setAttribute('download', exportFileDefaultName);
+                    linkElement.click();
+
+                    this.showNotification('Progresso exportado!', 'success');
+                });
+            }
+
+            showNotification(message, type = 'info') {
+                if (!this.settings.notifications) return;
+
+                const container = document.getElementById('notification-container');
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i data-lucide="${type === 'success' ? 'check-circle' : type === 'error' ? 'alert-circle' : 'info'}" class="w-5 h-5 mr-3"></i>
+                        <span>${message}</span>
+                        <button class="ml-auto text-gray-400 hover:text-gray-600" onclick="this.parentElement.parentElement.remove()">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(notification);
+                lucide.createIcons();
+
+                setTimeout(() => notification.classList.add('show'), 100);
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+        }
+
+        // Menu mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileBtn = document.getElementById('close-mobile-menu');
+
+        mobileBtn?.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+        closeMobileBtn?.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        mobileMenu?.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) mobileMenu.classList.add('hidden');
+        });
+
+        // Atualizar navegação ativa
+        function updateActiveNav() {
+            const hash = window.location.hash || '#modulo1';
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`a[href="${hash}"]`)?.classList.add('active');
+
+            // Atualizar breadcrumb
+            const moduleNames = {
+                '#modulo1': 'Fundamentos Web',
+                '#modulo2': 'Lógica JavaScript'
+            };
+            document.getElementById('current-module').textContent = moduleNames[hash] || 'Fundamentos Web';
+        }
+
+        window.addEventListener('hashchange', updateActiveNav);
+        updateActiveNav();
+
+        // Inicializar sistema de configurações
+        const settingsManager = new SettingsManager();
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key.toLowerCase());
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                settingsManager.showNotification('🎮 Konami Code ativado! Modo secreto desbloqueado!', 'success');
+                document.body.classList.add('rainbow-mode');
+                setTimeout(() => document.body.classList.remove('rainbow-mode'), 5000);
+            }
+        });
+    </script>
+
+    <style>
+        .rainbow-mode {
+            animation: rainbow 2s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+    </style>
+</body>
+</html>

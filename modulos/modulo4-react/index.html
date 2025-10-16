@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>React - Front-End Moderno</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #61dafb 0%, #21a3c4 100%);
+            color: white;
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .react-demo {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            min-height: 300px;
+            position: relative;
+        }
+
+        .code-playground {
+            background: #282c34;
+            color: #61dafb;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-family: 'Fira Code', monospace;
+            min-height: 200px;
+            border: 1px solid #61dafb;
+        }
+
+        .component-showcase {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .state-demo {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid #e2e8f0;
+        }
+
+        .hook-explanation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin: 1rem 0;
+        }
+
+        .routing-demo {
+            background: #1a1a1a;
+            color: #61dafb;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="animate-fade-in">
+    <!-- Hero Section -->
+    <section class="hero-section py-16 px-8 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white/20 p-3 rounded-full mr-4">
+                    <i data-lucide="atom" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl font-bold">React - Front-End Moderno</h1>
+            </div>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Aprenda a construir interfaces de usuário dinâmicas e responsivas com React, a biblioteca mais popular do ecossistema JavaScript.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center">
+                    <i data-lucide="component" class="w-4 h-4 inline mr-2"></i>
+                    Componentes
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center">
+                    <i data-lucide="zap" class="w-4 h-4 inline mr-2"></i>
+                    Hooks
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center">
+                    <i data-lucide="route" class="w-4 h-4 inline mr-2"></i>
+                    Routing
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm flex items-center">
+                    <i data-lucide="database" class="w-4 h-4 inline mr-2"></i>
+                    State Management
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold">Seu Progresso no Módulo</h2>
+                <span class="text-sm text-gray-600 progress-text">Seção 1 de 8</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full w-1/8 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="space-y-12">
+            <!-- Introdução ao React -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-cyan-500 to-cyan-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="info" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Introdução ao React</h2>
+                        <p class="text-gray-600">Entenda os conceitos fundamentais do React e por que ele revolucionou o desenvolvimento web.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- O que é React -->
+                    <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-lg border border-cyan-200">
+                        <h4 class="font-bold text-cyan-800 mb-3 flex items-center">
+                            <i data-lucide="atom" class="w-5 h-5 mr-2"></i>
+                            O que é React?
+                        </h4>
+                        <ul class="text-cyan-700 space-y-2 text-sm">
+                            <li>• Biblioteca JavaScript para interfaces</li>
+                            <li>• Baseada em componentes reutilizáveis</li>
+                            <li>• Usa Virtual DOM para performance</li>
+                            <li>• Unidirecional data flow</li>
+                            <li>• Mantido pelo Facebook/Meta</li>
+                        </ul>
+                    </div>
+
+                    <!-- JSX -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="code" class="w-5 h-5 mr-2"></i>
+                            JSX - JavaScript + XML
+                        </h4>
+                        <pre class="text-sm text-blue-700"><code>// JSX permite escrever HTML no JavaScript
+const element = &lt;h1&gt;Olá, mundo!&lt;/h1&gt;;
+
+// É convertido para:
+React.createElement('h1', null, 'Olá, mundo!');
+
+// Vantagens:
+• Sintaxe familiar
+• Type checking
+• Prevenção de ataques XSS</code></pre>
+                    </div>
+                </div>
+
+                <div class="component-showcase">
+                    <h3 class="text-2xl font-bold mb-4">Por que React?</h3>
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div>
+                            <i data-lucide="cpu" class="w-12 h-12 mx-auto mb-3"></i>
+                            <h4 class="font-bold mb-2">Performance</h4>
+                            <p class="text-sm opacity-90">Virtual DOM otimiza re-renders</p>
+                        </div>
+                        <div>
+                            <i data-lucide="component" class="w-12 h-12 mx-auto mb-3"></i>
+                            <h4 class="font-bold mb-2">Reutilizável</h4>
+                            <p class="text-sm opacity-90">Componentes modulares</p>
+                        </div>
+                        <div>
+                            <i data-lucide="users" class="w-12 h-12 mx-auto mb-3"></i>
+                            <h4 class="font-bold mb-2">Comunidade</h4>
+                            <p class="text-sm opacity-90">Maior ecossistema JS</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Componentes React -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="component" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Componentes React</h2>
+                        <p class="text-gray-600">Aprenda a criar e organizar componentes reutilizáveis, base de qualquer aplicação React.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Componente Básico -->
+                    <div class="react-demo">
+                        <h4 class="font-bold mb-4 text-center text-cyan-600">Componente Básico</h4>
+                        <div id="basic-component-demo" class="text-center">
+                            <!-- React component will be rendered here -->
+                        </div>
+                        <div class="mt-4 p-4 bg-gray-50 rounded text-sm">
+                            <strong>Código:</strong> Função que retorna JSX
+                        </div>
+                    </div>
+
+                    <!-- Props Demo -->
+                    <div class="react-demo">
+                        <h4 class="font-bold mb-4 text-center text-cyan-600">Props - Passando Dados</h4>
+                        <div id="props-demo" class="space-y-4">
+                            <!-- React component will be rendered here -->
+                        </div>
+                        <div class="mt-4 p-4 bg-gray-50 rounded text-sm">
+                            <strong>Código:</strong> Dados passados via props
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8 mt-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="code-2" class="w-5 h-5 mr-2 text-cyan-600"></i>
+                        Criando seu Primeiro Componente
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Código do Componente:</h5>
+                            <div class="code-playground">
+function Saudacao(props) {
+    return (
+        &lt;div className="saudacao"&gt;
+            &lt;h2&gt;Olá, {props.nome}!&lt;/h2&gt;
+            &lt;p&gt;Bem-vindo ao React!&lt;/p&gt;
+        &lt;/div&gt;
+    );
+}
+
+// Uso:
+&lt;Saudacao nome="João" /&gt;
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado:</h5>
+                            <div id="jsx-demo" class="bg-white p-6 rounded-lg border-2 border-cyan-200">
+                                <!-- JSX Demo will render here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- State e Hooks -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">State e Hooks</h2>
+                        <p class="text-gray-600">Gerencie estado e ciclo de vida dos componentes com Hooks modernos do React.</p>
+                    </div>
+                </div>
+
+                <div class="hook-explanation">
+                    <h4 class="font-bold mb-2 flex items-center">
+                        <i data-lucide="lightbulb" class="w-5 h-5 mr-2"></i>
+                        O que são Hooks?
+                    </h4>
+                    <p>Hooks permitem usar state e outras funcionalidades do React sem escrever classes. Introduzidos no React 16.8, revolucionaram como escrevemos componentes.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- useState -->
+                    <div class="state-demo">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="settings" class="w-5 h-5 mr-2"></i>
+                            useState
+                        </h4>
+                        <pre class="text-sm text-purple-700"><code>const [count, setCount] = useState(0);
+
+// Uso:
+setCount(count + 1);</code></pre>
+                        <p class="text-sm text-purple-600 mt-2">Gerencia estado local</p>
+                    </div>
+
+                    <!-- useEffect -->
+                    <div class="state-demo">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="repeat" class="w-5 h-5 mr-2"></i>
+                            useEffect
+                        </h4>
+                        <pre class="text-sm text-purple-700"><code>useEffect(() => {
+    document.title = `Count: ${count}`;
+}, [count]);</code></pre>
+                        <p class="text-sm text-purple-600 mt-2">Efeitos colaterais</p>
+                    </div>
+
+                    <!-- useContext -->
+                    <div class="state-demo">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="share" class="w-5 h-5 mr-2"></i>
+                            useContext
+                        </h4>
+                        <pre class="text-sm text-purple-700"><code>const ThemeContext = createContext();
+
+const theme = useContext(ThemeContext);</code></pre>
+                        <p class="text-sm text-purple-600 mt-2">Compartilha estado global</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="activity" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        Hooks em Ação: Contador Interativo
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Componente com State:</h5>
+                            <div class="code-playground">
+function Contador() {
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        document.title = `Contador: ${count}`;
+    }, [count]);
+
+    return (
+        &lt;div className="contador"&gt;
+            &lt;h2&gt;Contador: {count}&lt;/h2&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                Incrementar
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Demonstração:</h5>
+                            <div id="hooks-demo" class="bg-white p-6 rounded-lg border-2 border-purple-200 text-center">
+                                <!-- Hooks Demo will render here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Routing com React Router -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="route" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Routing com React Router</h2>
+                        <p class="text-gray-600">Navegação entre páginas em aplicações React com React Router.</p>
+                    </div>
+                </div>
+
+                <div class="routing-demo mb-8">
+                    <h4 class="font-bold mb-4 text-center text-cyan-300">Estrutura de Rotas Típica</h4>
+                    <pre><code>// App.js
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+function App() {
+    return (
+        &lt;BrowserRouter&gt;
+            &lt;Routes&gt;
+                &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+                &lt;Route path="/about" element={&lt;About /&gt;} /&gt;
+                &lt;Route path="/contact" element={&lt;Contact /&gt;} /&gt;
+            &lt;/Routes&gt;
+        &lt;/BrowserRouter&gt;
+    );
+}
+
+// Navegação programática
+import { useNavigate } from 'react-router-dom';
+
+function MyComponent() {
+    const navigate = useNavigate();
+
+    return (
+        &lt;button onClick={() => navigate('/about')}&gt;
+            Ir para Sobre
+        &lt;/button&gt;
+    );
+}</code></pre>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Link Navigation -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-lg border border-indigo-200">
+                        <h4 class="font-bold text-indigo-800 mb-3 flex items-center">
+                            <i data-lucide="link" class="w-5 h-5 mr-2"></i>
+                            Links de Navegação
+                        </h4>
+                        <pre class="text-sm text-indigo-700"><code>import { Link } from 'react-router-dom';
+
+&lt;Link to="/dashboard"&gt;Dashboard&lt;/Link&gt;
+&lt;Link to="/profile"&gt;Perfil&lt;/Link&gt;</code></pre>
+                        <p class="text-sm text-indigo-600 mt-2">Navegação declarativa</p>
+                    </div>
+
+                    <!-- Route Parameters -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="hash" class="w-5 h-5 mr-2"></i>
+                            Parâmetros de Rota
+                        </h4>
+                        <pre class="text-sm text-blue-700"><code>// Rota com parâmetro
+&lt;Route path="/user/:id" element={&lt;User /&gt;} /&gt;
+
+// No componente
+import { useParams } from 'react-router-dom';
+
+function User() {
+    const { id } = useParams();
+    return &lt;div&gt;Usuário: {id}&lt;/div&gt;;
+}</code></pre>
+                        <p class="text-sm text-blue-600 mt-2">Rotas dinâmicas</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Context API e State Management -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Context API e Gerenciamento de Estado</h2>
+                        <p class="text-gray-600">Gerencie estado global da aplicação sem prop drilling excessivo.</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="share-2" class="w-5 h-5 mr-2 text-red-600"></i>
+                        Context API na Prática
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Theme Context:</h5>
+                            <div class="code-playground">
+// ThemeContext.js
+import { createContext, useContext, useState } from 'react';
+
+const ThemeContext = createContext();
+
+export function ThemeProvider({ children }) {
+    const [theme, setTheme] = useState('light');
+
+    return (
+        &lt;ThemeContext.Provider value={{ theme, setTheme }}&gt;
+            {children}
+        &lt;/ThemeContext.Provider&gt;
+    );
+}
+
+export function useTheme() {
+    return useContext(ThemeContext);
+}
+
+// Uso em componentes:
+function ThemedButton() {
+    const { theme, setTheme } = useTheme();
+
+    return (
+        &lt;button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}&gt;
+            Toggle Theme
+        &lt;/button&gt;
+    );
+}
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Demonstração:</h5>
+                            <div id="context-demo" class="bg-white p-6 rounded-lg border-2 border-red-200">
+                                <!-- Context Demo will render here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-16 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-8 border border-gray-200">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i>
+                    Módulo Anterior
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn btn-secondary">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Revisar Conceitos
+                    </button>
+                    <button class="btn btn-primary">
+                        Próximo Módulo
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script type="text/babel">
+        // React Components for Demo
+        function BasicComponent() {
+            return React.createElement('div', {className: 'text-center'},
+                React.createElement('h3', {className: 'text-2xl font-bold text-cyan-600 mb-4'}, 'Olá, React!'),
+                React.createElement('p', {className: 'text-gray-600'}, 'Este é um componente React básico renderizado dinamicamente.')
+            );
+        }
+
+        function PropsComponent() {
+            const users = [
+                {name: 'João', role: 'Developer'},
+                {name: 'Maria', role: 'Designer'},
+                {name: 'Pedro', role: 'Manager'}
+            ];
+
+            return React.createElement('div', {className: 'space-y-3'},
+                users.map((user, index) =>
+                    React.createElement('div', {
+                        key: index,
+                        className: 'bg-gradient-to-r from-cyan-50 to-blue-50 p-3 rounded-lg border'
+                    },
+                        React.createElement('h4', {className: 'font-bold text-cyan-800'}, user.name),
+                        React.createElement('p', {className: 'text-sm text-cyan-600'}, user.role)
+                    )
+                )
+            );
+        }
+
+        function CounterComponent() {
+            const [count, setCount] = React.useState(0);
+
+            React.useEffect(() => {
+                document.title = `Contador: ${count}`;
+            }, [count]);
+
+            return React.createElement('div', {className: 'text-center'},
+                React.createElement('h3', {className: 'text-3xl font-bold text-purple-600 mb-4'},
+                    `Contador: ${count}`
+                ),
+                React.createElement('div', {className: 'space-x-4'},
+                    React.createElement('button', {
+                        onClick: () => setCount(count - 1),
+                        className: 'bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded'
+                    }, '-'),
+                    React.createElement('button', {
+                        onClick: () => setCount(count + 1),
+                        className: 'bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded'
+                    }, '+'),
+                    React.createElement('button', {
+                        onClick: () => setCount(0),
+                        className: 'bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded'
+                    }, 'Reset')
+                )
+            );
+        }
+
+        function ContextDemo() {
+            const [theme, setTheme] = React.useState('light');
+
+            const themeStyles = {
+                light: { background: '#ffffff', color: '#000000' },
+                dark: { background: '#1a1a1a', color: '#ffffff' }
+            };
+
+            return React.createElement('div', {
+                style: themeStyles[theme],
+                className: 'p-4 rounded-lg transition-all duration-300'
+            },
+                React.createElement('h4', {className: 'font-bold mb-3'},
+                    `Tema: ${theme === 'light' ? 'Claro' : 'Escuro'}`
+                ),
+                React.createElement('button', {
+                    onClick: () => setTheme(theme === 'light' ? 'dark' : 'light'),
+                    className: 'bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded'
+                }, 'Alternar Tema'),
+                React.createElement('p', {className: 'mt-3 text-sm'},
+                    'Este componente demonstra como o Context API permite compartilhar estado entre componentes.'
+                )
+            );
+        }
+
+        // Render demos when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            const basicDemo = document.getElementById('basic-component-demo');
+            const propsDemo = document.getElementById('props-demo');
+            const hooksDemo = document.getElementById('hooks-demo');
+            const contextDemo = document.getElementById('context-demo');
+
+            if (basicDemo) ReactDOM.render(React.createElement(BasicComponent), basicDemo);
+            if (propsDemo) ReactDOM.render(React.createElement(PropsComponent), propsDemo);
+            if (hooksDemo) ReactDOM.render(React.createElement(CounterComponent), hooksDemo);
+            if (contextDemo) ReactDOM.render(React.createElement(ContextDemo), contextDemo);
+        });
+    </script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

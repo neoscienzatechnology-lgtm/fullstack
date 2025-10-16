@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Lógica com JavaScript</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            color: white;
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        #jsConsoleOutput, #scopeOutput, #arrayOutput, #domOutput {
+            font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+            white-space: pre-wrap;
+            background-color: #0f172a;
+            color: #4ade80;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            overflow: auto;
+            max-height: 300px;
+        }
+
+        .code-demo {
+            background: #1e293b;
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .code-demo .copy-btn {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .code-demo .copy-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+        }
+    </style>
+</head>
+<body class="animate-fade-in">
+    <!-- Hero Section -->
+    <section class="hero-section py-16 px-8 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white/20 p-3 rounded-full mr-4">
+                    <i data-lucide="zap" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl font-bold">Lógica com JavaScript</h1>
+            </div>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Domine os conceitos fundamentais de JavaScript: variáveis, funções, objetos, async/await, ES6+ features, testes e muito mais para criar aplicações modernas.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="variable" class="w-4 h-4 inline mr-2"></i>
+                    Variáveis & Tipos
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="function-square" class="w-4 h-4 inline mr-2"></i>
+                    Funções & Escopo
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="clock" class="w-4 h-4 inline mr-2"></i>
+                    Async/Await
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4 inline mr-2"></i>
+                    ES6+ Features
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="bug" class="w-4 h-4 inline mr-2"></i>
+                    Error Handling
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="globe" class="w-4 h-4 inline mr-2"></i>
+                    Web APIs
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="check-square" class="w-4 h-4 inline mr-2"></i>
+                    Testes & Debugging
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold">Seu Progresso no Módulo</h2>
+                <span class="text-sm text-gray-600 progress-text">Seção 1 de 12</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full w-1/12 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="space-y-12">
+            <!-- Variáveis e Tipos -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="variable" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Variáveis e Tipos de Dados</h2>
+                        <p class="text-gray-600">Aprenda sobre variáveis, constantes e os tipos primitivos em JavaScript.</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8 mb-6">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="terminal" class="w-5 h-5 mr-2 text-blue-600"></i>
+                        Console Interativo - Teste seu Código
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <textarea id="jsCode" class="w-full h-48 p-4 font-mono text-sm border border-gray-200 rounded-lg resize-none" placeholder="Digite código JS aqui...
+
+// Exemplos:
+const nome = 'Maria';
+let idade = 25;
+const ativo = true;
+
+console.log('Olá', nome);
+console.log('Idade:', idade);
+console.log('Ativo:', ativo);"></textarea>
+                            <button onclick="runJsCode()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar Código
+                            </button>
+                        </div>
+                        <div>
+                            <div class="bg-gray-900 rounded-lg p-4 h-48">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Console</span>
+                                </div>
+                                <div id="jsConsoleOutput" class="text-sm">
+                                    &gt; Aguardando código...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="text-xl font-semibold mt-8 mb-4">Tipos Primitivos em JavaScript</h4>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="type" class="w-6 h-6 text-blue-600 mr-3"></i>
+                            <h5 class="font-bold text-blue-800">String</h5>
+                        </div>
+                        <pre class="text-sm text-blue-700">let nome = "João";</pre>
+                        <p class="text-sm text-blue-600 mt-2">Texto e caracteres</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="hash" class="w-6 h-6 text-green-600 mr-3"></i>
+                            <h5 class="font-bold text-green-800">Number</h5>
+                        </div>
+                        <pre class="text-sm text-green-700">let idade = 25;</pre>
+                        <p class="text-sm text-green-600 mt-2">Números inteiros e decimais</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <div class="flex items-center mb-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-purple-600 mr-3"></i>
+                            <h5 class="font-bold text-purple-800">Boolean</h5>
+                        </div>
+                        <pre class="text-sm text-purple-700">let ativo = true;</pre>
+                        <p class="text-sm text-purple-600 mt-2">Verdadeiro ou falso</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Condicionais e Loops -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="git-branch" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Condicionais e Loops</h2>
+                        <p class="text-gray-600">Controle o fluxo da sua aplicação com estruturas condicionais e repetição.</p>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-javascript">// Estruturas Condicionais
+if (idade >= 18) {
+    console.log("Maior de idade");
+} else {
+    console.log("Menor de idade");
+}
+
+// Operador Ternário
+const status = idade >= 18 ? "Adulto" : "Menor";
+
+// Switch Case
+switch(diaSemana) {
+    case 1: console.log("Domingo"); break;
+    case 2: console.log("Segunda"); break;
+    default: console.log("Outro dia");
+}
+
+// Loops
+for (let i = 0; i < 5; i++) {
+    console.log("Número:", i);
+}
+
+while (contador < 10) {
+    contador++;
+}</code></pre>
+                </div>
+
+                <div class="quiz-question bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-lg p-6">
+                    <h4 class="font-bold mb-4 flex items-center">
+                        <i data-lucide="help-circle" class="w-5 h-5 mr-2 text-orange-600"></i>
+                        Qual estrutura executa código enquanto uma condição é verdadeira?
+                    </h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="quiz-option bg-white border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                            for
+                        </div>
+                        <div class="quiz-option bg-white border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                            while
+                        </div>
+                        <div class="quiz-option bg-white border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                            if
+                        </div>
+                        <div class="quiz-option bg-white border border-gray-200 rounded-lg p-3 cursor-pointer hover:bg-gray-50 transition-colors">
+                            switch
+                        </div>
+                    </div>
+                    <div class="quiz-feedback mt-4 hidden"></div>
+                </div>
+            </section>
+
+            <!-- Funções e Escopo -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="function-square" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Funções e Escopo</h2>
+                        <p class="text-gray-600">Entenda como criar e gerenciar funções, além dos conceitos de escopo e hoisting.</p>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-javascript">// Declaração de Função (hoisting)
+function saudacao(nome) {
+    return `Olá, ${nome}!`;
+}
+
+// Expressão de Função
+const soma = function(a, b) {
+    return a + b;
+};
+
+// Arrow Function (ES6+)
+const multiplicar = (a, b) => a * b;
+
+// Função como parâmetro
+const executar = (funcao, x, y) => funcao(x, y);
+
+// Uso
+console.log(saudacao("Maria"));     // "Olá, Maria!"
+console.log(soma(2, 3));           // 5
+console.log(multiplicar(4, 5));    // 20
+console.log(executar(soma, 10, 5)); // 15</code></pre>
+                </div>
+
+                <div class="demo-section rounded-lg p-8 mb-6">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="eye" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        Teste de Escopo - Entenda como funciona
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <pre class="p-4 bg-white border border-gray-200 rounded-lg font-mono text-sm">let global = "Acesso global";
+
+function testeEscopo() {
+    let local = "Acesso local";
+    console.log(global); // ✅ Pode acessar
+    console.log(local);  // ✅ Pode acessar
+}
+
+testeEscopo();
+console.log(local); // ❌ Erro!</pre>
+                        </div>
+                        <div>
+                            <button onclick="runScopeTest()" class="btn btn-primary mb-4">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar Teste
+                            </button>
+                            <div class="bg-gray-900 rounded-lg p-4 h-32">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Output</span>
+                                </div>
+                                <div id="scopeOutput" class="text-sm text-green-400">
+                                    &gt; Clique para executar
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                    <h4 class="font-bold text-blue-800 mb-2 flex items-center">
+                        <i data-lucide="info" class="w-5 h-5 mr-2"></i>
+                        Hoisting em JavaScript
+                    </h4>
+                    <p class="text-blue-700">Declarações de função são "elevadas" (hoisted) para o topo do escopo, permitindo chamá-las antes da definição. Já expressões de função não sofrem hoisting.</p>
+                </div>
+            </section>
+
+            <!-- Manipulação de Arrays -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-pink-500 to-pink-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="list" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Manipulação de Arrays</h2>
+                        <p class="text-gray-600">Arrays são estruturas fundamentais. Aprenda os métodos mais importantes para trabalhar com listas de dados.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h5 class="font-bold text-blue-800 mb-3">map()</h5>
+                        <pre class="text-sm text-blue-700">[1, 2, 3].map(x => x * 2);
+// Resultado: [2, 4, 6]</pre>
+                        <p class="text-sm text-blue-600 mt-2">Transforma cada elemento</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <h5 class="font-bold text-green-800 mb-3">filter()</h5>
+                        <pre class="text-sm text-green-700">[1, 2, 3].filter(x => x > 1);
+// Resultado: [2, 3]</pre>
+                        <p class="text-sm text-green-600 mt-2">Filtra elementos por condição</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h5 class="font-bold text-purple-800 mb-3">reduce()</h5>
+                        <pre class="text-sm text-purple-700">[1, 2, 3].reduce((a, b) => a + b);
+// Resultado: 6</pre>
+                        <p class="text-sm text-purple-600 mt-2">Reduz array a um valor</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="settings" class="w-5 h-5 mr-2 text-pink-600"></i>
+                        Array Explorer - Experimente os Métodos
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Método:</label>
+                                <select id="arrayMethod" class="form-input form-select">
+                                    <option value="map">map - Transformar</option>
+                                    <option value="filter">filter - Filtrar</option>
+                                    <option value="reduce">reduce - Reduzir</option>
+                                    <option value="find">find - Encontrar</option>
+                                    <option value="some">some - Verificar</option>
+                                </select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Função (use 'x' para elemento):</label>
+                                <textarea id="arrayCallback" class="form-input h-20 resize-none font-mono text-sm" placeholder="Exemplo para map:
+x => x * 2
+
+Para filter:
+x => x > 5
+
+Para reduce:
+(a, b) => a + b"></textarea>
+                            </div>
+                            <button onclick="runArrayExample()" class="btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar
+                            </button>
+                        </div>
+                        <div>
+                            <div class="bg-gray-900 rounded-lg p-4 h-48">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Array Base: [1, 2, 3, 4, 5]</span>
+                                </div>
+                                <div id="arrayOutput" class="text-sm text-green-400">
+                                    &gt; Escolha um método e função
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOM e Eventos -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="mouse-pointer" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Manipulação do DOM e Eventos</h2>
+                        <p class="text-gray-600">Aprenda a interagir com elementos HTML dinamicamente e responder a ações do usuário.</p>
+                    </div>
+                </div>
+
+                <div class="code-demo mb-6">
+                    <button class="copy-btn">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                    <pre><code class="language-javascript">// Selecionar elementos
+const elemento = document.querySelector('#id');
+const varios = document.querySelectorAll('.classe');
+
+// Modificar conteúdo
+elemento.textContent = 'Novo texto';
+elemento.innerHTML = '&lt;strong&gt;HTML&lt;/strong&gt;';
+
+// Alterar estilos
+elemento.style.color = 'red';
+elemento.classList.add('nova-classe');
+
+// Adicionar eventos
+botao.addEventListener('click', () => {
+    console.log('Botão clicado!');
+});
+
+// Eventos comuns: click, mouseenter, keydown, submit, input</code></pre>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="monitor" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                        DOM Playground - Manipule Elementos
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <div id="domDemo" class="bg-white p-6 border border-gray-200 rounded-lg mb-4">
+                                <h3 class="text-lg font-bold mb-4">Elemento de Exemplo</h3>
+                                <p class="text-gray-700 mb-4">Este parágrafo pode ser modificado!</p>
+                                <button class="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded transition-colors">
+                                    Botão de Teste
+                                </button>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Ação:</label>
+                                    <select id="domAction" class="form-input form-select">
+                                        <option value="text">Alterar Texto</option>
+                                        <option value="color">Alterar Cor</option>
+                                        <option value="toggle">Alternar Classe</option>
+                                        <option value="create">Criar Elemento</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Valor:</label>
+                                    <input id="domValue" type="text" class="form-input" placeholder="Novo valor...">
+                                </div>
+                                <button onclick="runDomAction()" class="btn btn-primary w-full">
+                                    <i data-lucide="zap" class="w-4 h-4 mr-2"></i>
+                                    Aplicar Ação
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Console DOM</span>
+                                </div>
+                                <div id="domOutput" class="text-sm text-green-400">
+                                    &gt; Aguardando ações...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orientação a Objetos -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="box" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Orientação a Objetos em JavaScript</h2>
+                        <p class="text-gray-600">Prototype-based inheritance, classes ES6, encapsulamento, polimorfismo e design patterns.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Prototype Chain -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="git-branch" class="w-5 h-5 mr-2"></i>
+                            Prototype Chain
+                        </h4>
+                        <pre class="text-sm text-purple-700">// Todo objeto tem um prototype
+const animal = {
+    respirar() {
+        console.log('Respirando...');
+    }
+};
+
+const cachorro = Object.create(animal);
+cachorro.latir = function() {
+    console.log('Au au!');
+};
+
+cachorro.respirar(); // "Respirando..." (herdado)
+cachorro.latir();    // "Au au!" (próprio)</pre>
+                        <p class="text-sm text-purple-600 mt-2">Herança baseada em protótipos</p>
+                    </div>
+
+                    <!-- Classes ES6 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="code-2" class="w-5 h-5 mr-2"></i>
+                            Classes ES6
+                        </h4>
+                        <pre class="text-sm text-blue-700">class Animal {
+    constructor(nome) {
+        this.nome = nome;
+    }
+
+    respirar() {
+        console.log(`${this.nome} está respirando`);
+    }
+}
+
+class Cachorro extends Animal {
+    latir() {
+        console.log('Au au!');
+    }
+}
+
+const rex = new Cachorro('Rex');
+rex.respirar(); // "Rex está respirando"
+rex.latir();    // "Au au!"</pre>
+                        <p class="text-sm text-blue-600 mt-2">Sintaxe moderna para classes</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="play" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        Prototype Playground: Entenda a Herança
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Código:</h5>
+                            <textarea id="prototypeCode" class="code-editor w-full" placeholder="// Experimente prototype inheritance
+// Criando um objeto base
+const Veiculo = {
+    init(marca, modelo) {
+        this.marca = marca;
+        this.modelo = modelo;
+        return this;
+    },
+
+    descrever() {
+        return `${this.marca} ${this.modelo}`;
+    }
+};
+
+// Criando um carro que herda de veículo
+const Carro = Object.create(Veiculo);
+Carro.initCarro = function(marca, modelo, portas) {
+    this.init(marca, modelo);
+    this.portas = portas;
+    return this;
+};
+
+Carro.descreverCarro = function() {
+    return `${this.descrever()} - ${this.portas} portas`;
+};
+
+// Testando
+const meuCarro = Object.create(Carro)
+    .initCarro('Toyota', 'Corolla', 4);
+
+console.log(meuCarro.descreverCarro());</textarea>
+                            <button onclick="runPrototypeCode()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar Prototype
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Console (Prototype):</h5>
+                            <div id="prototypeConsole">
+&gt; Experimente a herança baseada em protótipos...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="lightbulb" class="w-5 h-5 mr-2 text-red-600"></i>
+                        Design Patterns Simulator
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Padrão:</h5>
+                            <select id="patternSelect" class="form-input form-select mb-4">
+                                <option value="singleton">Singleton</option>
+                                <option value="factory">Factory</option>
+                                <option value="observer">Observer</option>
+                                <option value="module">Module</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Código do Padrão:</h5>
+                            <div id="patternCode" class="code-playground">
+Escolha um padrão acima para ver o código...
+                            </div>
+
+                            <button onclick="runPatternCode()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar Padrão
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado:</h5>
+                            <div id="patternConsole">
+&gt; Selecione um padrão para testar...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Async/Await e Promises -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-teal-500 to-teal-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="clock" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Async/Await e Promises: Programação Assíncrona</h2>
+                        <p class="text-gray-600">Promises, async/await, fetch API, tratamento de erros assíncronos e padrões modernos de JavaScript.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Promises -->
+                    <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-lg border border-teal-200">
+                        <h4 class="font-bold text-teal-800 mb-3 flex items-center">
+                            <i data-lucide="package" class="w-5 h-5 mr-2"></i>
+                            Promises
+                        </h4>
+                        <pre class="text-sm text-teal-700">const minhaPromise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        const sucesso = Math.random() > 0.5;
+        if (sucesso) {
+            resolve('Dados carregados!');
+        } else {
+            reject('Erro ao carregar dados');
+        }
+    }, 1000);
+});
+
+// Usando a Promise
+minhaPromise
+    .then(resultado => console.log(resultado))
+    .catch(erro => console.error(erro))
+    .finally(() => console.log('Finalizado'));</pre>
+                        <p class="text-sm text-teal-600 mt-2">Objeto que representa valor futuro</p>
+                    </div>
+
+                    <!-- Async/Await -->
+                    <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-lg border border-cyan-200">
+                        <h4 class="font-bold text-cyan-800 mb-3 flex items-center">
+                            <i data-lucide="zap" class="w-5 h-5 mr-2"></i>
+                            Async/Await
+                        </h4>
+                        <pre class="text-sm text-cyan-700">async function carregarDados() {
+    try {
+        console.log('Carregando...');
+
+        const resposta = await fetch('/api/dados');
+        const dados = await resposta.json();
+
+        console.log('Dados:', dados);
+        return dados;
+    } catch (erro) {
+        console.error('Erro:', erro);
+        throw erro; // Re-throw para caller
+    } finally {
+        console.log('Operação concluída');
+    }
+}
+
+// Uso
+carregarDados()
+    .then(resultado => console.log('Sucesso:', resultado))
+    .catch(erro => console.error('Falha:', erro));</pre>
+                        <p class="text-sm text-cyan-600 mt-2">Sintaxe mais limpa para Promises</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="globe" class="w-5 h-5 mr-2 text-teal-600"></i>
+                        Async Playground: API Fetch Simulator
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Tipo de Requisição:</h5>
+                            <select id="apiRequest" class="form-input form-select mb-4">
+                                <option value="get">GET - Buscar Dados</option>
+                                <option value="post">POST - Criar Dados</option>
+                                <option value="error">Simular Erro</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Código Async:</h5>
+                            <div id="asyncCode" class="bg-gray-50 p-4 rounded font-mono text-sm">
+async function fazerRequisicao() {
+    try {
+        const response = await fetch('/api/users', {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const dados = await response.json();
+        return dados;
+    } catch (erro) {
+        throw new Error(`Falha na requisição: ${erro.message}`);
+    }
+}
+
+// Executar
+fazerRequisicao()
+    .then(dados => console.log('Sucesso:', dados))
+    .catch(erro => console.error('Erro:', erro));
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Console de Resultado:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Async Console</span>
+                                </div>
+                                <div id="asyncOutput" class="text-sm text-green-400">
+                                    &gt; Clique em executar para testar async/await
+                                </div>
+                            </div>
+                            <button onclick="runAsyncDemo()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="send" class="w-4 h-4 mr-2"></i>
+                                Executar Async
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ES6+ Features Avançadas -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-violet-500 to-violet-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">ES6+ Features: Destructuring, Spread, Rest e Mais</h2>
+                        <p class="text-gray-600">Sintaxes modernas do JavaScript: destructuring, spread/rest operators, template literals, symbols, etc.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Destructuring -->
+                    <div class="bg-gradient-to-br from-violet-50 to-violet-100 p-6 rounded-lg border border-violet-200">
+                        <h4 class="font-bold text-violet-800 mb-3 flex items-center">
+                            <i data-lucide="shuffle" class="w-5 h-5 mr-2"></i>
+                            Destructuring
+                        </h4>
+                        <pre class="text-sm text-violet-700">// Array destructuring
+const [primeiro, segundo, ...resto] = [1, 2, 3, 4, 5];
+
+// Object destructuring
+const { nome, idade, ativo = true } = {
+    nome: 'João',
+    idade: 30
+};
+
+// Com renomeação
+const { nome: fullName, idade: years } = pessoa;
+
+// Nested destructuring
+const { endereco: { cidade, estado } } = pessoa;</pre>
+                        <p class="text-sm text-violet-600 mt-2">Extração elegante de valores</p>
+                    </div>
+
+                    <!-- Spread & Rest -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="expand" class="w-5 h-5 mr-2"></i>
+                            Spread & Rest
+                        </h4>
+                        <pre class="text-sm text-purple-700">// Spread com arrays
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5]; // [1, 2, 3, 4, 5]
+
+// Spread com objetos
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3 }; // { a: 1, b: 2, c: 3 }
+
+// Rest parameters
+function soma(...numeros) {
+    return numeros.reduce((a, b) => a + b);
+}
+
+// Rest em destructuring
+const [primeiro, ...outros] = [1, 2, 3, 4];</pre>
+                        <p class="text-sm text-purple-600 mt-2">Expansão e coleta de dados</p>
+                    </div>
+
+                    <!-- Template Literals -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-lg border border-indigo-200">
+                        <h4 class="font-bold text-indigo-800 mb-3 flex items-center">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2"></i>
+                            Template Literals
+                        </h4>
+                        <pre class="text-sm text-indigo-700">// Interpolação
+const nome = 'Maria';
+const idade = 25;
+const mensagem = `Olá ${nome}, você tem ${idade} anos!`;
+
+// Multi-linha (sem \n)
+const html = `
+    &lt;div&gt;
+        &lt;h1&gt;${titulo}&lt;/h1&gt;
+        &lt;p&gt;${conteudo}&lt;/p&gt;
+    &lt;/div&gt;
+`;
+
+// Tagged templates
+function highlight(strings, ...values) {
+    return strings.reduce((result, str, i) =>
+        result + str + (values[i] ? `&lt;mark&gt;${values[i]}&lt;/mark&gt;` : ''), '');
+}
+
+const texto = highlight`O ${nome} tem ${idade} anos.`;</pre>
+                        <p class="text-sm text-indigo-600 mt-2">Strings avançadas e interpolação</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="code" class="w-5 h-5 mr-2 text-violet-600"></i>
+                        ES6+ Playground: Teste as Novas Features
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Código ES6+:</h5>
+                            <textarea id="es6Code" class="code-editor w-full" placeholder="// Experimente ES6+ features
+
+// Destructuring
+const pessoa = {
+    nome: 'João',
+    idade: 30,
+    endereco: { cidade: 'São Paulo', estado: 'SP' }
+};
+
+const { nome, endereco: { cidade } } = pessoa;
+
+// Spread operator
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+const combinado = [...arr1, ...arr2];
+
+// Template literals
+const saudacao = `Olá ${nome} de ${cidade}!`;
+
+console.log(saudacao);
+console.log('Array combinado:', combinado);</textarea>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">ES6+ Console</span>
+                                </div>
+                                <div id="es6Output" class="text-sm text-green-400">
+                                    &gt; Digite código ES6+ para testar...
+                                </div>
+                            </div>
+                            <button onclick="runES6Code()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar ES6+
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Handling e Debugging -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Error Handling e Debugging: Tratamento de Erros</h2>
+                        <p class="text-gray-600">Try/catch, finally, custom errors, debugging tools, console methods e melhores práticas.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Try/Catch/Finally -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-800 mb-3 flex items-center">
+                            <i data-lucide="shield" class="w-5 h-5 mr-2"></i>
+                            Try/Catch/Finally
+                        </h4>
+                        <pre class="text-sm text-red-700">function dividir(a, b) {
+    try {
+        if (b === 0) {
+            throw new Error('Divisão por zero!');
+        }
+
+        if (typeof a !== 'number' || typeof b !== 'number') {
+            throw new TypeError('Parâmetros devem ser números');
+        }
+
+        return a / b;
+    } catch (erro) {
+        console.error('Erro na divisão:', erro.message);
+        throw erro; // Re-throw
+    } finally {
+        console.log('Operação de divisão finalizada');
+    }
+}
+
+// Uso com async/await
+async function calcular() {
+    try {
+        const resultado = await dividir(10, 2);
+        console.log('Resultado:', resultado);
+    } catch (erro) {
+        console.error('Falha no cálculo:', erro);
+    }
+}</pre>
+                        <p class="text-sm text-red-600 mt-2">Estrutura completa de tratamento</p>
+                    </div>
+
+                    <!-- Custom Errors -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+                        <h4 class="font-bold text-orange-800 mb-3 flex items-center">
+                            <i data-lucide="alert-circle" class="w-5 h-5 mr-2"></i>
+                            Custom Errors
+                        </h4>
+                        <pre class="text-sm text-orange-700">// Classe de erro customizado
+class ValidationError extends Error {
+    constructor(message, field) {
+        super(message);
+        this.name = 'ValidationError';
+        this.field = field;
+        this.statusCode = 400;
+    }
+}
+
+class DatabaseError extends Error {
+    constructor(message, operation) {
+        super(message);
+        this.name = 'DatabaseError';
+        this.operation = operation;
+        this.statusCode = 500;
+    }
+}
+
+// Função que usa erros customizados
+function salvarUsuario(dados) {
+    if (!dados.nome) {
+        throw new ValidationError('Nome é obrigatório', 'nome');
+    }
+
+    if (!dados.email) {
+        throw new ValidationError('Email é obrigatório', 'email');
+    }
+
+    // Simula erro de banco
+    const sucesso = Math.random() > 0.7;
+    if (!sucesso) {
+        throw new DatabaseError('Falha ao salvar no banco', 'INSERT');
+    }
+
+    return { id: Date.now(), ...dados };
+}</pre>
+                        <p class="text-sm text-orange-600 mt-2">Erros específicos e informativos</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="bug" class="w-5 h-5 mr-2 text-red-600"></i>
+                        Error Simulator: Pratique Tratamento de Erros
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Cenário de Erro:</h5>
+                            <select id="errorScenario" class="form-input form-select mb-4">
+                                <option value="validation">Erro de Validação</option>
+                                <option value="network">Erro de Rede</option>
+                                <option value="database">Erro de Banco</option>
+                                <option value="custom">Erro Customizado</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Código com Tratamento:</h5>
+                            <div id="errorCode" class="bg-gray-50 p-4 rounded font-mono text-sm">
+function processarDados(dados) {
+    try {
+        // Validações
+        if (!dados || typeof dados !== 'object') {
+            throw new ValidationError('Dados inválidos', 'dados');
+        }
+
+        if (!dados.email) {
+            throw new ValidationError('Email obrigatório', 'email');
+        }
+
+        // Simula processamento
+        if (Math.random() > 0.7) {
+            throw new DatabaseError('Erro de conexão', 'save');
+        }
+
+        return { sucesso: true, dados };
+    } catch (erro) {
+        if (erro instanceof ValidationError) {
+            console.error(`Validação falhou no campo ${erro.field}: ${erro.message}`);
+        } else if (erro instanceof DatabaseError) {
+            console.error(`Erro de banco na operação ${erro.operation}: ${erro.message}`);
+        } else {
+            console.error('Erro desconhecido:', erro);
+        }
+        throw erro;
+    } finally {
+        console.log('Processamento finalizado');
+    }
+}
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Console de Debug:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Debug Console</span>
+                                </div>
+                                <div id="errorOutput" class="text-sm text-green-400">
+                                    &gt; Selecione um cenário para testar...
+                                </div>
+                            </div>
+                            <button onclick="simulateError()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="zap" class="w-4 h-4 mr-2"></i>
+                                Simular Erro
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ES6 Modules -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-emerald-500 to-emerald-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="box" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">ES6 Modules: Organização e Reutilização de Código</h2>
+                        <p class="text-gray-600">Import/export, módulos nomeados/default, dynamic imports, tree shaking e bundling.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Export/Import -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 p-6 rounded-lg border border-emerald-200">
+                        <h4 class="font-bold text-emerald-800 mb-3 flex items-center">
+                            <i data-lucide="upload" class="w-5 h-5 mr-2"></i>
+                            Export & Import
+                        </h4>
+                        <pre class="text-sm text-emerald-700">// math.js - Módulo de export
+export function soma(a, b) {
+    return a + b;
+}
+
+export function multiplicar(a, b) {
+    return a * b;
+}
+
+export const PI = 3.14159;
+
+export default class Calculadora {
+    constructor() {
+        this.historico = [];
+    }
+
+    calcular(operacao, a, b) {
+        const resultado = operacao(a, b);
+        this.historico.push(`${a} ${operacao.name} ${b} = ${resultado}`);
+        return resultado;
+    }
+}
+
+// main.js - Importando
+import Calculadora, { soma, multiplicar, PI } from './math.js';
+
+const calc = new Calculadora();
+console.log(soma(5, 3)); // 8
+console.log(multiplicar(4, 2)); // 8
+console.log(PI); // 3.14159</pre>
+                        <p class="text-sm text-emerald-600 mt-2">Modularização de código</p>
+                    </div>
+
+                    <!-- Dynamic Imports -->
+                    <div class="bg-gradient-to-br from-teal-50 to-teal-100 p-6 rounded-lg border border-teal-200">
+                        <h4 class="font-bold text-teal-800 mb-3 flex items-center">
+                            <i data-lucide="download" class="w-5 h-5 mr-2"></i>
+                            Dynamic Imports
+                        </h4>
+                        <pre class="text-sm text-teal-700">// Importação condicional
+async function carregarModulo(necessario) {
+    if (necessario) {
+        try {
+            const modulo = await import('./modulo-pesado.js');
+            return modulo.default;
+        } catch (erro) {
+            console.error('Falha ao carregar módulo:', erro);
+            return null;
+        }
+    }
+}
+
+// Code splitting baseado em rota
+async function carregarRota(rota) {
+    try {
+        switch(rota) {
+            case 'dashboard':
+                const dashboard = await import('./pages/dashboard.js');
+                return dashboard.render();
+            case 'profile':
+                const profile = await import('./pages/profile.js');
+                return profile.render();
+            case 'settings':
+                const settings = await import('./pages/settings.js');
+                return settings.render();
+            default:
+                throw new Error('Rota não encontrada');
+        }
+    } catch (erro) {
+        console.error('Erro ao carregar rota:', erro);
+        return null;
+    }
+}
+
+// Lazy loading de componentes
+class LazyComponent {
+    constructor(selector, modulePath) {
+        this.selector = selector;
+        this.modulePath = modulePath;
+        this.loaded = false;
+    }
+
+    async load() {
+        if (this.loaded) return;
+
+        try {
+            const module = await import(this.modulePath);
+            const element = document.querySelector(this.selector);
+            module.render(element);
+            this.loaded = true;
+        } catch (erro) {
+            console.error('Erro ao carregar componente:', erro);
+        }
+    }
+}</pre>
+                        <p class="text-sm text-teal-600 mt-2">Carregamento sob demanda</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="settings" class="w-5 h-5 mr-2 text-emerald-600"></i>
+                        Module Playground: Simulação de Imports
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Módulo Simulado:</h5>
+                            <select id="moduleType" class="form-input form-select mb-4">
+                                <option value="math">Módulo Math (funções)</option>
+                                <option value="utils">Módulo Utils (helpers)</option>
+                                <option value="api">Módulo API (fetch)</option>
+                                <option value="dynamic">Dynamic Import</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Código de Import:</h5>
+                            <div id="moduleCode" class="bg-gray-50 p-4 rounded font-mono text-sm">
+import { soma, multiplicar } from './math.js';
+import utils from './utils.js';
+
+console.log('Resultado da soma:', soma(10, 5));
+console.log('Slug gerado:', utils.generateSlug('Olá Mundo'));
+
+// Dynamic import
+import('./heavy-module.js')
+    .then(module => {
+        console.log('Módulo carregado:', module);
+    })
+    .catch(erro => console.error('Erro:', erro));
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Simulação de Execução:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Module Console</span>
+                                </div>
+                                <div id="moduleOutput" class="text-sm text-green-400">
+                                    &gt; Selecione um módulo para simular...
+                                </div>
+                            </div>
+                            <button onclick="simulateModule()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="package" class="w-4 h-4 mr-2"></i>
+                                Simular Module
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Web APIs Avançadas -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-cyan-500 to-cyan-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="globe" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Web APIs Avançadas: LocalStorage, Geolocation, Canvas</h2>
+                        <p class="text-gray-600">APIs nativas do navegador: armazenamento local, geolocalização, canvas 2D, web workers, service workers.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- LocalStorage -->
+                    <div class="bg-gradient-to-br from-cyan-50 to-cyan-100 p-6 rounded-lg border border-cyan-200">
+                        <h4 class="font-bold text-cyan-800 mb-3 flex items-center">
+                            <i data-lucide="database" class="w-5 h-5 mr-2"></i>
+                            LocalStorage API
+                        </h4>
+                        <pre class="text-sm text-cyan-700">// Armazenamento persistente
+localStorage.setItem('usuario', JSON.stringify({
+    nome: 'João',
+    email: 'joao@email.com'
+}));
+
+// Recuperação
+const usuario = JSON.parse(localStorage.getItem('usuario'));
+
+// Remoção
+localStorage.removeItem('usuario');
+
+// Limpar tudo
+localStorage.clear();
+
+// Eventos de mudança
+window.addEventListener('storage', (e) => {
+    console.log('Storage mudou:', e.key, e.oldValue, e.newValue);
+});
+
+// SessionStorage (por sessão)
+sessionStorage.setItem('token', 'abc123');</pre>
+                        <p class="text-sm text-cyan-600 mt-2">Armazenamento no navegador</p>
+                    </div>
+
+                    <!-- Geolocation -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="map-pin" class="w-5 h-5 mr-2"></i>
+                            Geolocation API
+                        </h4>
+                        <pre class="text-sm text-blue-700">// Verificar suporte
+if (!navigator.geolocation) {
+    console.error('Geolocalização não suportada');
+    return;
+}
+
+// Obter posição atual
+navigator.geolocation.getCurrentPosition(
+    (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        console.log(`Lat: ${latitude}, Lng: ${longitude}`);
+        console.log(`Precisão: ${accuracy} metros`);
+    },
+    (error) => {
+        switch(error.code) {
+            case error.PERMISSION_DENIED:
+                console.error('Permissão negada');
+                break;
+            case error.POSITION_UNAVAILABLE:
+                console.error('Posição indisponível');
+                break;
+            case error.TIMEOUT:
+                console.error('Timeout');
+                break;
+        }
+    },
+    {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 300000
+    }
+);
+
+// Rastreamento contínuo
+const watchId = navigator.geolocation.watchPosition(
+    (position) => console.log('Nova posição:', position.coords),
+    (error) => console.error('Erro:', error)
+);
+
+// Parar rastreamento
+navigator.geolocation.clearWatch(watchId);</pre>
+                        <p class="text-sm text-blue-600 mt-2">Localização do usuário</p>
+                    </div>
+
+                    <!-- Canvas API -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="palette" class="w-5 h-5 mr-2"></i>
+                            Canvas 2D API
+                        </h4>
+                        <pre class="text-sm text-purple-700">// Obter contexto
+const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+// Desenhar retângulo
+ctx.fillStyle = '#3498db';
+ctx.fillRect(10, 10, 100, 50);
+
+// Desenhar círculo
+ctx.beginPath();
+ctx.arc(75, 75, 30, 0, 2 * Math.PI);
+ctx.fillStyle = '#e74c3c';
+ctx.fill();
+
+// Desenhar texto
+ctx.font = '20px Arial';
+ctx.fillStyle = '#2c3e50';
+ctx.fillText('Canvas 2D', 10, 130);
+
+// Linha
+ctx.beginPath();
+ctx.moveTo(10, 150);
+ctx.lineTo(150, 150);
+ctx.strokeStyle = '#27ae60';
+ctx.lineWidth = 3;
+ctx.stroke();
+
+// Gradiente
+const gradient = ctx.createLinearGradient(0, 0, 200, 0);
+gradient.addColorStop(0, '#3498db');
+gradient.addColorStop(1, '#e74c3c');
+ctx.fillStyle = gradient;
+ctx.fillRect(10, 170, 180, 20);
+
+// Salvar como imagem
+const dataURL = canvas.toDataURL('image/png');</pre>
+                        <p class="text-sm text-purple-600 mt-2">Gráficos e desenhos</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="cpu" class="w-5 h-5 mr-2 text-cyan-600"></i>
+                        Web APIs Playground
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">API para Testar:</h5>
+                            <select id="apiType" class="form-input form-select mb-4">
+                                <option value="storage">LocalStorage</option>
+                                <option value="geolocation">Geolocation</option>
+                                <option value="canvas">Canvas 2D</option>
+                                <option value="notifications">Notifications</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Demo Interativo:</h5>
+                            <div id="apiDemo" class="bg-gray-50 p-4 rounded">
+                                <canvas id="demoCanvas" width="300" height="150" style="border: 1px solid #ccc; display: none;"></canvas>
+                                <div id="storageDemo" style="display: none;">
+                                    <input type="text" id="storageKey" placeholder="Chave" class="form-input mb-2">
+                                    <input type="text" id="storageValue" placeholder="Valor" class="form-input mb-2">
+                                    <button onclick="saveToStorage()" class="btn btn-secondary mr-2">Salvar</button>
+                                    <button onclick="loadFromStorage()" class="btn btn-secondary">Carregar</button>
+                                </div>
+                                <div id="geoDemo" style="display: none;">
+                                    <button onclick="getLocation()" class="btn btn-primary">Obter Localização</button>
+                                    <div id="locationResult" class="mt-2 text-sm"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Web APIs Console</span>
+                                </div>
+                                <div id="apiOutput" class="text-sm text-green-400">
+                                    &gt; Selecione uma API para testar...
+                                </div>
+                            </div>
+                            <button onclick="runAPITest()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar API
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance e Otimização -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Performance e Otimização: Código Eficiente</h2>
+                        <p class="text-gray-600">Técnicas de otimização, profiling, memory leaks, lazy loading, debouncing, memoization.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Debouncing -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-3 flex items-center">
+                            <i data-lucide="timer" class="w-5 h-5 mr-2"></i>
+                            Debouncing
+                        </h4>
+                        <pre class="text-sm text-yellow-700">// Função debounce
+function debounce(func, delay) {
+    let timeoutId;
+    return function(...args) {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => func.apply(this, args), delay);
+    };
+}
+
+// Uso prático
+const buscarProdutos = debounce(async (termo) => {
+    const resultados = await fetch(`/api/produtos?q=${termo}`);
+    atualizarUI(resultados);
+}, 300);
+
+// Event listener otimizado
+document.getElementById('searchInput')
+    .addEventListener('input', (e) => {
+        buscarProdutos(e.target.value);
+    });</pre>
+                        <p class="text-sm text-yellow-600 mt-2">Reduz execuções desnecessárias</p>
+                    </div>
+
+                    <!-- Memoization -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+                        <h4 class="font-bold text-orange-800 mb-3 flex items-center">
+                            <i data-lucide="brain" class="w-5 h-5 mr-2"></i>
+                            Memoization
+                        </h4>
+                        <pre class="text-sm text-orange-700">// Função de memoização simples
+function memoize(fn) {
+    const cache = new Map();
+
+    return function(...args) {
+        const key = JSON.stringify(args);
+
+        if (cache.has(key)) {
+            console.log('Retornando do cache');
+            return cache.get(key);
+        }
+
+        const result = fn.apply(this, args);
+        cache.set(key, result);
+        return result;
+    };
+}
+
+// Função custosa
+const fibonacci = memoize(function(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+});
+
+// Teste
+console.time('Primeira chamada');
+console.log(fibonacci(40)); // Calcula
+console.timeEnd('Primeira chamada');
+
+console.time('Segunda chamada');
+console.log(fibonacci(40)); // Do cache
+console.timeEnd('Segunda chamada');</pre>
+                        <p class="text-sm text-orange-600 mt-2">Cache de resultados computacionais</p>
+                    </div>
+
+                    <!-- Lazy Loading -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-800 mb-3 flex items-center">
+                            <i data-lucide="eye" class="w-5 h-5 mr-2"></i>
+                            Lazy Loading
+                        </h4>
+                        <pre class="text-sm text-red-700">// Lazy loading de imagens
+const images = document.querySelectorAll('img[data-src]');
+
+const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.classList.remove('lazy');
+            imageObserver.unobserve(img);
+        }
+    });
+});
+
+images.forEach(img => imageObserver.observe(img));
+
+// Lazy loading de módulos
+const loadHeavyModule = async () => {
+    const { HeavyComponent } = await import('./heavy-component.js');
+    return new HeavyComponent();
+};
+
+// Lazy loading condicional
+const loadModuleOnDemand = (condition) => {
+    return condition ? import('./module.js') : Promise.resolve(null);
+};</pre>
+                        <p class="text-sm text-red-600 mt-2">Carregamento sob demanda</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="gauge" class="w-5 h-5 mr-2 text-yellow-600"></i>
+                        Performance Analyzer: Teste Otimizações
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Técnica de Otimização:</h5>
+                            <select id="perfTechnique" class="form-input form-select mb-4">
+                                <option value="debounce">Debouncing</option>
+                                <option value="memoize">Memoization</option>
+                                <option value="lazy">Lazy Loading</option>
+                                <option value="virtual-scroll">Virtual Scrolling</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Código de Demonstração:</h5>
+                            <div id="perfCode" class="bg-gray-50 p-4 rounded font-mono text-sm">
+function debounce(func, delay) {
+    let timeoutId;
+    return (...args) => {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => func(...args), delay);
+    };
+}
+
+const expensiveOperation = (data) => {
+    console.log(`Processando ${data.length} items...`);
+    return data.reduce((sum, item) => sum + item, 0);
+};
+
+const debouncedOperation = debounce(expensiveOperation, 300);
+
+// Teste: múltiplas chamadas rápidas
+for (let i = 0; i < 10; i++) {
+    setTimeout(() => debouncedOperation([1, 2, 3, 4, 5]), i * 50);
+}
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Análise de Performance:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Performance Console</span>
+                                </div>
+                                <div id="perfOutput" class="text-sm text-green-400">
+                                    &gt; Selecione uma técnica para analisar...
+                                </div>
+                            </div>
+                            <button onclick="runPerfTest()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="activity" class="w-4 h-4 mr-2"></i>
+                                Executar Teste
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testes em JavaScript -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="check-square" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Testes em JavaScript: Jest, Mocha, Testing Library</h2>
+                        <p class="text-gray-600">Testes unitários, integração, TDD, mocking, coverage, testes E2E com Cypress ou Playwright.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Unit Tests -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-3 flex items-center">
+                            <i data-lucide="test-tube" class="w-5 h-5 mr-2"></i>
+                            Testes Unitários com Jest
+                        </h4>
+                        <pre class="text-sm text-green-700">// função para testar
+function soma(a, b) {
+    if (typeof a !== 'number' || typeof b !== 'number') {
+        throw new Error('Parâmetros devem ser números');
+    }
+    return a + b;
+}
+
+// testes
+describe('Função soma', () => {
+    test('deve somar dois números positivos', () => {
+        expect(soma(2, 3)).toBe(5);
+    });
+
+    test('deve somar números negativos', () => {
+        expect(soma(-1, -2)).toBe(-3);
+    });
+
+    test('deve lançar erro com string', () => {
+        expect(() => soma('2', 3)).toThrow('Parâmetros devem ser números');
+    });
+
+    test('deve funcionar com zero', () => {
+        expect(soma(0, 5)).toBe(5);
+        expect(soma(5, 0)).toBe(5);
+    });
+});</pre>
+                        <p class="text-sm text-green-600 mt-2">Testes isolados de funções</p>
+                    </div>
+
+                    <!-- Integration Tests -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="layers" class="w-5 h-5 mr-2"></i>
+                            Testes de Integração
+                        </h4>
+                        <pre class="text-sm text-blue-700">// Módulo para testar
+class ShoppingCart {
+    constructor() {
+        this.items = [];
+        this.discountService = new DiscountService();
+    }
+
+    addItem(item) {
+        this.items.push(item);
+    }
+
+    getTotal() {
+        const subtotal = this.items.reduce((sum, item) => sum + item.price, 0);
+        return this.discountService.applyDiscount(subtotal);
+    }
+}
+
+// Teste de integração
+describe('ShoppingCart Integration', () => {
+    let cart;
+    let mockDiscountService;
+
+    beforeEach(() => {
+        // Mock do serviço de desconto
+        mockDiscountService = {
+            applyDiscount: jest.fn(amount => amount * 0.9) // 10% desconto
+        };
+
+        cart = new ShoppingCart();
+        cart.discountService = mockDiscountService;
+    });
+
+    test('deve calcular total com desconto', () => {
+        cart.addItem({ name: 'Produto A', price: 100 });
+        cart.addItem({ name: 'Produto B', price: 50 });
+
+        const total = cart.getTotal();
+
+        expect(total).toBe(135); // (100 + 50) * 0.9
+        expect(mockDiscountService.applyDiscount).toHaveBeenCalledWith(150);
+    });
+});</pre>
+                        <p class="text-sm text-blue-600 mt-2">Testes de componentes integrados</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="flask" class="w-5 h-5 mr-2 text-green-600"></i>
+                        Test Runner Simulator
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Tipo de Teste:</h5>
+                            <select id="testType" class="form-input form-select mb-4">
+                                <option value="unit">Unit Test</option>
+                                <option value="integration">Integration Test</option>
+                                <option value="mocking">Mocking & Spies</option>
+                                <option value="async">Async Testing</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Código do Teste:</h5>
+                            <div id="testCode" class="bg-gray-50 p-4 rounded font-mono text-sm">
+describe('Calculator', () => {
+    let calculator;
+
+    beforeEach(() => {
+        calculator = new Calculator();
+    });
+
+    test('should add two numbers', () => {
+        expect(calculator.add(2, 3)).toBe(5);
+    });
+
+    test('should handle negative numbers', () => {
+        expect(calculator.add(-1, 1)).toBe(0);
+    });
+
+    test('should throw error for invalid input', () => {
+        expect(() => calculator.add('2', 3)).toThrow();
+    });
+});
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado dos Testes:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">Test Runner</span>
+                                </div>
+                                <div id="testOutput" class="text-sm">
+                                    <div class="text-green-400">&gt; Selecione um tipo de teste...</div>
+                                </div>
+                            </div>
+                            <button onclick="runTestSuite()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play-circle" class="w-4 h-4 mr-2"></i>
+                                Executar Testes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ferramentas de Desenvolvimento -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-gray-500 to-gray-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="wrench" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Ferramentas de Desenvolvimento: Console, DevTools, Bundlers</h2>
+                        <p class="text-gray-600">Chrome DevTools, console methods, debugging avançado, webpack, parcel, babel, eslint, prettier.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Console Methods -->
+                    <div class="bg-gradient-to-br from-gray-50 to-gray-100 p-6 rounded-lg border border-gray-200">
+                        <h4 class="font-bold text-gray-800 mb-3 flex items-center">
+                            <i data-lucide="terminal" class="w-5 h-5 mr-2"></i>
+                            Console Methods
+                        </h4>
+                        <pre class="text-sm text-gray-700">// Básicos
+console.log('Mensagem normal');
+console.info('Informação');
+console.warn('Aviso');
+console.error('Erro');
+
+// Debug
+console.debug('Debug info');
+console.trace('Stack trace');
+
+// Tabelas e objetos
+console.table([{ nome: 'João', idade: 25 }, { nome: 'Maria', idade: 30 }]);
+console.dir(document.body);
+
+// Grupos
+console.group('Grupo de logs');
+console.log('Item 1');
+console.log('Item 2');
+console.groupEnd();
+
+// Performance
+console.time('operation');
+expensiveOperation();
+console.timeEnd('operation');
+
+// Assertions
+console.assert(2 + 2 === 4, 'Math works');
+console.assert(2 + 2 === 5, 'This will show');</pre>
+                        <p class="text-sm text-gray-600 mt-2">Métodos avançados do console</p>
+                    </div>
+
+                    <!-- Chrome DevTools -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="chrome" class="w-5 h-5 mr-2"></i>
+                            Chrome DevTools
+                        </h4>
+                        <div class="text-sm text-blue-700 space-y-2">
+                            <div><strong>Elements:</strong> DOM inspection & editing</div>
+                            <div><strong>Console:</strong> JavaScript execution & logs</div>
+                            <div><strong>Sources:</strong> Debugging & breakpoints</div>
+                            <div><strong>Network:</strong> HTTP requests monitoring</div>
+                            <div><strong>Performance:</strong> Runtime performance analysis</div>
+                            <div><strong>Memory:</strong> Memory leaks detection</div>
+                            <div><strong>Application:</strong> Storage, cookies, cache</div>
+                            <div><strong>Security:</strong> HTTPS & security issues</div>
+                        </div>
+                        <div class="mt-3 p-3 bg-blue-200 rounded text-sm">
+                            <strong>Atalho:</strong> F12 ou Ctrl+Shift+I
+                        </div>
+                    </div>
+
+                    <!-- Build Tools -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="package" class="w-5 h-5 mr-2"></i>
+                            Build Tools Modernos
+                        </h4>
+                        <div class="text-sm text-purple-700 space-y-2">
+                            <div><strong>Webpack:</strong> Module bundler avançado</div>
+                            <div><strong>Parcel:</strong> Zero config bundler</div>
+                            <div><strong>Vite:</strong> Build tool ultra-rápido</div>
+                            <div><strong>Babel:</strong> JavaScript transpiler</div>
+                            <div><strong>ESLint:</strong> Code linting</div>
+                            <div><strong>Prettier:</strong> Code formatting</div>
+                            <div><strong>TypeScript:</strong> JavaScript tipado</div>
+                        </div>
+                        <div class="mt-3 p-3 bg-purple-200 rounded text-sm">
+                            <strong>npm init:</strong> Iniciar projeto<br>
+                            <strong>npm install:</strong> Instalar dependências
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="settings" class="w-5 h-5 mr-2 text-gray-600"></i>
+                        DevTools Simulator: Ferramentas de Desenvolvimento
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Ferramenta:</h5>
+                            <select id="devTool" class="form-input form-select mb-4">
+                                <option value="console">Console Methods</option>
+                                <option value="debugger">Debugger & Breakpoints</option>
+                                <option value="performance">Performance Analysis</option>
+                                <option value="network">Network Monitoring</option>
+                            </select>
+
+                            <h5 class="font-semibold mb-3">Demonstração:</h5>
+                            <div id="devToolDemo" class="bg-gray-50 p-4 rounded">
+                                <div id="consoleDemo">
+                                    <button onclick="demoConsole()" class="btn btn-secondary mb-2">Testar Console</button>
+                                    <div id="consoleResult" class="text-sm p-2 bg-white rounded border"></div>
+                                </div>
+                                <div id="debuggerDemo" style="display: none;">
+                                    <button onclick="demoDebugger()" class="btn btn-primary">Iniciar Debug</button>
+                                    <p class="text-sm mt-2">Abra o Console (F12) para ver os logs de debug</p>
+                                </div>
+                                <div id="perfDemo" style="display: none;">
+                                    <button onclick="demoPerformance()" class="btn btn-warning">Analisar Performance</button>
+                                    <div id="perfResult" class="text-sm mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">DevTools Console:</h5>
+                            <div class="bg-gray-900 rounded-lg p-4 h-64">
+                                <div class="flex items-center mb-2">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                    <span class="text-gray-400 text-sm ml-4">DevTools Console</span>
+                                </div>
+                                <div id="devToolsOutput" class="text-sm text-green-400">
+                                    &gt; Selecione uma ferramenta...
+                                </div>
+                            </div>
+                            <button onclick="runDevTool()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="tool" class="w-4 h-4 mr-2"></i>
+                                Executar Ferramenta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-16 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-8 border border-gray-200">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i>
+                    Módulo Anterior
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn btn-secondary">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Revisar Conceitos
+                    </button>
+                    <button class="btn btn-primary">
+                        Próximo Módulo
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Progress bar animation
+        const progressBar = document.querySelector('.progress-bar');
+        if (progressBar) {
+            setTimeout(() => {
+                progressBar.style.width = '25%';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

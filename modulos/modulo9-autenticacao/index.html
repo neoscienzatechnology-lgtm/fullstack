@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Autenticação e Segurança - JWT, OAuth, Bcrypt</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .hero-section { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: white; }
+        .interactive-card { transition: all 0.3s ease; border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
+        .interactive-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+        .demo-section { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); }
+        .auth-flow { background: white; border: 2px solid #dc2626; border-radius: var(--radius-md); padding: 2rem; text-align: center; }
+        .security-code { background: #1e293b; color: #fca5a5; padding: 1rem; border-radius: var(--radius-md); font-family: 'Fira Code', monospace; }
+    </style>
+</head>
+<body class="animate-fade-in">
+    <section class="hero-section py-16 px-8 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white/20 p-3 rounded-full mr-4">
+                    <i data-lucide="shield" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl font-bold">Autenticação e Segurança</h1>
+            </div>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Implemente sistemas seguros de autenticação com JWT, OAuth, hash de senhas e proteção contra vulnerabilidades comuns.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="key" class="w-4 h-4 inline mr-2"></i>
+                    JWT Tokens
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="lock" class="w-4 h-4 inline mr-2"></i>
+                    Hash & Criptografia
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="users" class="w-4 h-4 inline mr-2"></i>
+                    OAuth & SSO
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold">Seu Progresso no Módulo</h2>
+                <span class="text-sm text-gray-600 progress-text">Seção 1 de 8</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar bg-gradient-to-r from-red-500 to-red-600 h-2 rounded-full w-1/8 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <div class="space-y-12">
+            <!-- JWT Authentication -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="key" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">JWT (JSON Web Tokens)</h2>
+                        <p class="text-gray-600">Tokens seguros para autenticação stateless entre cliente e servidor.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-800 mb-3">Estrutura do JWT</h4>
+                        <pre class="text-sm text-red-700">// Header
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+// Payload (dados)
+{
+  "userId": 123,
+  "email": "user@email.com",
+  "iat": 1609459200,
+  "exp": 1609545600
+}
+
+// Signature (assinatura)
+HMACSHA256(
+  base64UrlEncode(header) + "." +
+  base64UrlEncode(payload),
+  "secret-key"
+)</pre>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+                        <h4 class="font-bold text-orange-800 mb-3">Implementação Node.js</h4>
+                        <pre class="text-sm text-orange-700">const jwt = require('jsonwebtoken');
+
+const SECRET_KEY = process.env.JWT_SECRET;
+
+// Criar token
+const token = jwt.sign(
+  { userId: user.id, email: user.email },
+  SECRET_KEY,
+  { expiresIn: '24h' }
+);
+
+// Verificar token
+const decoded = jwt.verify(token, SECRET_KEY);
+
+// Middleware de autenticação
+const authenticateToken = (req, res, next) => {
+  const token = req.header('Authorization')?.replace('Bearer ', '');
+
+  if (!token) return res.status(401).json({ error: 'Token necessário' });
+
+  jwt.verify(token, SECRET_KEY, (err, user) => {
+    if (err) return res.status(403).json({ error: 'Token inválido' });
+    req.user = user;
+    next();
+  });
+};</pre>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="unlock" class="w-5 h-5 mr-2 text-red-600"></i>
+                        JWT Token Generator
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Dados do usuário:</h5>
+                            <div class="space-y-3">
+                                <input id="jwtUserId" type="number" placeholder="User ID" class="form-input" value="123">
+                                <input id="jwtEmail" type="email" placeholder="Email" class="form-input" value="user@email.com">
+                                <input id="jwtSecret" type="password" placeholder="Secret Key" class="form-input" value="my-secret-key">
+                                <select id="jwtExpiry" class="form-input form-select">
+                                    <option value="1h">1 hora</option>
+                                    <option value="24h" selected>24 horas</option>
+                                    <option value="7d">7 dias</option>
+                                </select>
+                            </div>
+
+                            <button onclick="generateJWT()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="key" class="w-4 h-4 mr-2"></i>
+                                Gerar Token JWT
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Token Gerado:</h5>
+                            <div id="jwtResult" class="security-code">
+&gt; Preencha os dados e gere o token...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Password Hashing -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="lock" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Hash de Senhas</h2>
+                        <p class="text-gray-600">Proteção de senhas com algoritmos de hash seguros como bcrypt.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-3">bcrypt em Node.js</h4>
+                        <pre class="text-sm text-yellow-700">const bcrypt = require('bcrypt');
+const saltRounds = 12;
+
+// Hash da senha
+const hashPassword = async (password) => {
+    const salt = await bcrypt.genSalt(saltRounds);
+    const hash = await bcrypt.hash(password, salt);
+    return hash;
+};
+
+// Verificar senha
+const verifyPassword = async (password, hash) => {
+    const isValid = await bcrypt.compare(password, hash);
+    return isValid;
+};
+
+// Uso
+app.post('/register', async (req, res) => {
+    const { email, password } = req.body;
+
+    try {
+        const hashedPassword = await hashPassword(password);
+
+        // Salvar usuário com senha hash
+        const user = await User.create({
+            email,
+            password: hashedPassword
+        });
+
+        res.status(201).json({ message: 'Usuário criado' });
+    } catch (error) {
+        res.status(500).json({ error: 'Erro interno' });
+    }
+});</pre>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-6 rounded-lg border border-amber-200">
+                        <h4 class="font-bold text-amber-800 mb-3">Por que não MD5/SHA?</h4>
+                        <div class="space-y-3 text-sm text-amber-700">
+                            <div class="flex items-start">
+                                <i data-lucide="x" class="w-5 h-5 mr-2 mt-0.5 text-red-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>MD5/SHA:</strong> Rápidos demais, vulneráveis a rainbow tables
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="x" class="w-5 h-5 mr-2 mt-0.5 text-red-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Sem salt:</strong> Mesmo hash para mesma senha
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-2 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>bcrypt:</strong> Lento por design, resistente a ataques
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-2 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Com salt:</strong> Hash único para cada senha
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="shield" class="w-5 h-5 mr-2 text-yellow-600"></i>
+                        Password Hasher Tool
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Senha para hash:</h5>
+                            <input id="passwordInput" type="password" placeholder="Digite uma senha..." class="form-input mb-4">
+
+                            <div class="space-y-2 mb-4">
+                                <label class="flex items-center text-sm">
+                                    <input type="checkbox" id="showPassword" class="mr-2">
+                                    Mostrar senha
+                                </label>
+                            </div>
+
+                            <button onclick="hashPassword()" class="btn btn-primary w-full">
+                                <i data-lucide="lock" class="w-4 h-4 mr-2"></i>
+                                Gerar Hash
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Hash gerado:</h5>
+                            <div id="hashResult" class="security-code">
+&gt; Digite uma senha e gere o hash...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OAuth & Social Login -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="users" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">OAuth & Login Social</h2>
+                        <p class="text-gray-600">Integração com Google, Facebook, GitHub para autenticação simplificada.</p>
+                    </div>
+                </div>
+
+                <div class="auth-flow mb-8">
+                    <h3 class="text-2xl font-bold mb-4 text-red-800">Fluxo OAuth 2.0</h3>
+                    <div class="flex justify-center items-center space-x-4 mb-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="user" class="w-8 h-8 text-blue-600"></i>
+                            </div>
+                            <div class="text-sm font-medium">Usuário</div>
+                        </div>
+                        <div class="text-2xl">→</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="server" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <div class="text-sm font-medium">Sua App</div>
+                        </div>
+                        <div class="text-2xl">→</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="globe" class="w-8 h-8 text-purple-600"></i>
+                            </div>
+                            <div class="text-sm font-medium">Google/Facebook</div>
+                        </div>
+                        <div class="text-2xl">→</div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <i data-lucide="server" class="w-8 h-8 text-green-600"></i>
+                            </div>
+                            <div class="text-sm font-medium">Token</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">1. Usuário clica "Login com Google" → 2. Redirecionamento → 3. Autorização → 4. Token de acesso</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3">Passport.js + Google OAuth</h4>
+                        <pre class="text-sm text-blue-700">const passport = require('passport');
+const GoogleStrategy = require('passport-google-oauth20').Strategy;
+
+passport.use(new GoogleStrategy({
+    clientID: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    callbackURL: '/auth/google/callback'
+}, async (accessToken, refreshToken, profile, done) => {
+    // Buscar ou criar usuário
+    const user = await User.findOne({ googleId: profile.id });
+
+    if (user) {
+        return done(null, user);
+    } else {
+        const newUser = await User.create({
+            googleId: profile.id,
+            name: profile.displayName,
+            email: profile.emails[0].value
+        });
+        return done(null, newUser);
+    }
+}));
+
+// Rotas
+app.get('/auth/google', passport.authenticate('google', {
+    scope: ['profile', 'email']
+}));
+
+app.get('/auth/google/callback',
+    passport.authenticate('google', { failureRedirect: '/login' }),
+    (req, res) => {
+        res.redirect('/dashboard');
+    }
+);</pre>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3">Vantagens do OAuth</h4>
+                        <div class="space-y-3 text-sm text-purple-700">
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-2 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Segurança:</strong> Credenciais não são compartilhadas
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-2 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Conveniência:</strong> Login com um clique
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-2 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Escalabilidade:</strong> Fácil adicionar novos providers
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-2 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>Padrão:</strong> Aceito por todas as grandes plataformas
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="mt-16 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-8 border border-gray-200">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i>
+                    Módulo Anterior
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn btn-secondary">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Revisar Conceitos
+                    </button>
+                    <button class="btn btn-primary">
+                        Próximo Módulo
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

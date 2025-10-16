@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Banco de Dados - SQL & NoSQL</title>
+    <link rel="stylesheet" href="../../assets/css/global.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .interactive-card {
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .demo-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+
+        .sql-editor {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-family: 'Fira Code', monospace;
+            min-height: 200px;
+            border: 1px solid #334155;
+        }
+
+        .database-schema {
+            background: #0f172a;
+            color: #61dafb;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        .table-visualization {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .table-header {
+            background: #f8fafc;
+            padding: 0.5rem;
+            font-weight: bold;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-row {
+            padding: 0.5rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .table-row:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .query-result {
+            background: #1a1a1a;
+            color: #4ade80;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            font-family: 'Fira Code', monospace;
+            white-space: pre-wrap;
+            min-height: 150px;
+            border: 1px solid #334155;
+        }
+
+        .db-diagram {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .relationship-arrow {
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .relationship-arrow::before {
+            content: '→';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 0 0.5rem;
+            color: #64748b;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body class="animate-fade-in">
+    <!-- Hero Section -->
+    <section class="hero-section py-16 px-8 mb-12">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-white/20 p-3 rounded-full mr-4">
+                    <i data-lucide="database" class="w-8 h-8"></i>
+                </div>
+                <h1 class="text-4xl font-bold">Banco de Dados</h1>
+            </div>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">
+                Domine SQL e NoSQL: PostgreSQL, MongoDB, modelagem de dados, consultas avançadas e design de esquemas eficientes.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="table" class="w-4 h-4 inline mr-2"></i>
+                    SQL & PostgreSQL
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="database" class="w-4 h-4 inline mr-2"></i>
+                    MongoDB & NoSQL
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="git-branch" class="w-4 h-4 inline mr-2"></i>
+                    Modelagem de Dados
+                </div>
+                <div class="bg-white/10 px-4 py-2 rounded-full text-sm">
+                    <i data-lucide="zap" class="w-4 h-4 inline mr-2"></i>
+                    Performance & Otimização
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <!-- Progress Indicator -->
+        <div class="mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-lg font-semibold">Seu Progresso no Módulo</h2>
+                <span class="text-sm text-gray-600 progress-text">Seção 1 de 8</span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="progress-bar bg-gradient-to-r from-indigo-500 to-purple-500 h-2 rounded-full w-1/8 transition-all duration-500"></div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="space-y-12">
+            <!-- Introdução aos Bancos de Dados -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="info" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Introdução aos Bancos de Dados</h2>
+                        <p class="text-gray-600">Entenda os conceitos fundamentais de bancos de dados, SQL vs NoSQL e quando usar cada abordagem.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- SQL vs NoSQL -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-lg border border-indigo-200">
+                        <h4 class="font-bold text-indigo-800 mb-3 flex items-center">
+                            <i data-lucide="split" class="w-5 h-5 mr-2"></i>
+                            SQL vs NoSQL
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <strong class="text-indigo-700">SQL (Relacional):</strong>
+                                <ul class="mt-1 ml-4 text-indigo-600">
+                                    <li>• PostgreSQL, MySQL, SQLite</li>
+                                    <li>• Tabelas com schema fixo</li>
+                                    <li>• ACID transactions</li>
+                                    <li>• Consultas complexas</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong class="text-indigo-700">NoSQL (Não-relacional):</strong>
+                                <ul class="mt-1 ml-4 text-indigo-600">
+                                    <li>• MongoDB, Redis, DynamoDB</li>
+                                    <li>• Documentos flexíveis</li>
+                                    <li>• Escalabilidade horizontal</li>
+                                    <li>• Performance em big data</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quando usar cada um -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="help-circle" class="w-5 h-5 mr-2"></i>
+                            Quando usar cada abordagem?
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <strong class="text-purple-700">Use SQL quando:</strong>
+                                <ul class="mt-1 ml-4 text-purple-600">
+                                    <li>• Dados estruturados e relacionamentos</li>
+                                    <li>• Transações complexas (banco, finanças)</li>
+                                    <li>• Consultas analíticas e relatórios</li>
+                                    <li>• Integridade referencial é crítica</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <strong class="text-purple-700">Use NoSQL quando:</strong>
+                                <ul class="mt-1 ml-4 text-purple-600">
+                                    <li>• Dados não estruturados/flexíveis</li>
+                                    <li>• Escalabilidade e performance</li>
+                                    <li>• Big data e real-time</li>
+                                    <li>• Desenvolvimento ágil</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diagrama conceitual -->
+                <div class="db-diagram">
+                    <h4 class="text-lg font-bold mb-4 text-gray-800">Arquitetura de Banco de Dados</h4>
+                    <div class="flex justify-center items-center space-x-8">
+                        <div class="text-center">
+                            <i data-lucide="users" class="w-12 h-12 mx-auto mb-2 text-blue-600"></i>
+                            <div class="font-semibold">Aplicação</div>
+                        </div>
+                        <div class="relationship-arrow"></div>
+                        <div class="text-center">
+                            <i data-lucide="server" class="w-12 h-12 mx-auto mb-2 text-green-600"></i>
+                            <div class="font-semibold">Servidor DB</div>
+                        </div>
+                        <div class="relationship-arrow"></div>
+                        <div class="text-center">
+                            <i data-lucide="hard-drive" class="w-12 h-12 mx-auto mb-2 text-purple-600"></i>
+                            <div class="font-semibold">Armazenamento</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SQL e PostgreSQL -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="table" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">SQL e PostgreSQL</h2>
+                        <p class="text-gray-600">Aprenda SQL desde o básico até consultas avançadas, usando PostgreSQL como exemplo prático.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- CRUD Básico -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg border border-green-200">
+                        <h4 class="font-bold text-green-800 mb-3 flex items-center">
+                            <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+                            CRUD Básico
+                        </h4>
+                        <pre class="text-sm text-green-700">-- Criar tabela
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Inserir dados
+INSERT INTO usuarios (nome, email) VALUES
+('João Silva', 'joao@email.com'),
+('Maria Santos', 'maria@email.com');
+
+-- Consultar dados
+SELECT * FROM usuarios;
+SELECT nome, email FROM usuarios WHERE id = 1;
+
+-- Atualizar dados
+UPDATE usuarios SET nome = 'João Santos' WHERE id = 1;
+
+-- Deletar dados
+DELETE FROM usuarios WHERE id = 2;</pre>
+                    </div>
+
+                    <!-- Joins e Relacionamentos -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <i data-lucide="link" class="w-5 h-5 mr-2"></i>
+                            Joins e Relacionamentos
+                        </h4>
+                        <pre class="text-sm text-blue-700">-- INNER JOIN
+SELECT u.nome, p.titulo
+FROM usuarios u
+INNER JOIN posts p ON u.id = p.usuario_id;
+
+-- LEFT JOIN
+SELECT u.nome, COUNT(p.id) as num_posts
+FROM usuarios u
+LEFT JOIN posts p ON u.id = p.usuario_id
+GROUP BY u.id, u.nome;
+
+-- Subqueries
+SELECT nome FROM usuarios
+WHERE id IN (
+    SELECT usuario_id FROM posts
+    WHERE curtidas > 100
+);</pre>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="terminal" class="w-5 h-5 mr-2 text-green-600"></i>
+                        SQL Query Playground
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Escreva sua query SQL:</h5>
+                            <textarea id="sqlQuery" class="sql-editor w-full" placeholder="-- Escreva sua query SQL aqui
+-- Exemplos:
+-- SELECT * FROM usuarios;
+-- INSERT INTO usuarios (nome, email) VALUES ('Teste', 'teste@email.com');
+-- UPDATE usuarios SET nome = 'Novo Nome' WHERE id = 1;
+-- DELETE FROM usuarios WHERE id = 1;
+
+SELECT * FROM usuarios LIMIT 5;"></textarea>
+                            <div class="flex space-x-4 mt-4">
+                                <button onclick="executeSQL()" class="btn btn-primary">
+                                    <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                    Executar Query
+                                </button>
+                                <button onclick="clearSQLResults()" class="btn btn-secondary">
+                                    <i data-lucide="trash" class="w-4 h-4 mr-2"></i>
+                                    Limpar
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado:</h5>
+                            <div id="sqlResult" class="query-result">
+&gt; Digite uma query SQL e clique em "Executar Query"
+&gt; para ver os resultados simulados...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schema Visual -->
+                    <div class="mt-8">
+                        <h5 class="font-semibold mb-4 flex items-center">
+                            <i data-lucide="database" class="w-5 h-5 mr-2 text-green-600"></i>
+                            Schema da Base de Dados
+                        </h5>
+                        <div class="database-schema">
+-- ===============================================
+-- E-COMMERCE DATABASE SCHEMA
+-- ===============================================
+
+-- Tabela de usuários
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    senha_hash VARCHAR(255) NOT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de produtos
+CREATE TABLE produtos (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    descricao TEXT,
+    preco DECIMAL(10,2) NOT NULL,
+    estoque INTEGER DEFAULT 0,
+    categoria_id INTEGER REFERENCES categorias(id),
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de pedidos
+CREATE TABLE pedidos (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuarios(id),
+    total DECIMAL(10,2) NOT NULL,
+    status VARCHAR(50) DEFAULT 'pendente',
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabela de itens do pedido
+CREATE TABLE itens_pedido (
+    id SERIAL PRIMARY KEY,
+    pedido_id INTEGER REFERENCES pedidos(id),
+    produto_id INTEGER REFERENCES produtos(id),
+    quantidade INTEGER NOT NULL,
+    preco_unitario DECIMAL(10,2) NOT NULL
+);
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MongoDB e NoSQL -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">MongoDB e Bancos NoSQL</h2>
+                        <p class="text-gray-600">Explore documentos JSON, queries flexíveis e escalabilidade horizontal com MongoDB.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Documentos JSON -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg border border-purple-200">
+                        <h4 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <i data-lucide="file-json" class="w-5 h-5 mr-2"></i>
+                            Documentos JSON
+                        </h4>
+                        <pre class="text-sm text-purple-700">{
+  "_id": ObjectId("507f1f77bcf86cd799439011"),
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "idade": 30,
+  "endereco": {
+    "rua": "Rua das Flores",
+    "numero": 123,
+    "cidade": "São Paulo",
+    "estado": "SP"
+  },
+  "habilidades": ["JavaScript", "React", "Node.js"],
+  "projetos": [
+    {
+      "nome": "E-commerce",
+      "tecnologias": ["React", "MongoDB"],
+      "status": "concluído"
+    }
+  ],
+  "criado_em": ISODate("2024-01-15T00:00:00Z")
+}</pre>
+                        <p class="text-sm text-purple-600 mt-2">Estrutura flexível sem schema fixo</p>
+                    </div>
+
+                    <!-- Queries MongoDB -->
+                    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-lg border border-indigo-200">
+                        <h4 class="font-bold text-indigo-800 mb-3 flex items-center">
+                            <i data-lucide="search" class="w-5 h-5 mr-2"></i>
+                            Queries MongoDB
+                        </h4>
+                        <pre class="text-sm text-indigo-700">// Inserir documento
+db.usuarios.insertOne({
+  nome: "Maria Santos",
+  email: "maria@email.com",
+  idade: 25
+});
+
+// Buscar documentos
+db.usuarios.find({ idade: { $gte: 18 } });
+db.usuarios.find({ "endereco.cidade": "São Paulo" });
+
+// Atualizar documento
+db.usuarios.updateOne(
+  { email: "maria@email.com" },
+  { $set: { idade: 26 } }
+);
+
+// Agregação
+db.usuarios.aggregate([
+  { $group: { _id: "$cidade", count: { $sum: 1 } } }
+]);</pre>
+                        <p class="text-sm text-indigo-600 mt-2">Queries ricas e expressivas</p>
+                    </div>
+                </div>
+
+                <div class="demo-section rounded-lg p-8">
+                    <h4 class="font-bold mb-6 flex items-center">
+                        <i data-lucide="code" class="w-5 h-5 mr-2 text-purple-600"></i>
+                        MongoDB Query Simulator
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="font-semibold mb-3">Digite sua query MongoDB:</h5>
+                            <textarea id="mongoQuery" class="sql-editor w-full" placeholder="// Digite sua query MongoDB
+// Exemplos:
+// db.usuarios.find({})
+// db.usuarios.insertOne({nome: 'Teste'})
+// db.usuarios.updateOne({nome: 'Teste'}, {$set: {idade: 25}})
+// db.usuarios.deleteOne({nome: 'Teste'})
+
+// Exemplo:
+db.usuarios.find({idade: {$gte: 18}}).limit(5)</textarea>
+                            <button onclick="executeMongo()" class="mt-4 btn btn-primary w-full">
+                                <i data-lucide="play" class="w-4 h-4 mr-2"></i>
+                                Executar Query
+                            </button>
+                        </div>
+                        <div>
+                            <h5 class="font-semibold mb-3">Resultado (simulado):</h5>
+                            <div id="mongoResult" class="query-result">
+&gt; Resultado das queries MongoDB aparecerá aqui...
+&gt; (Simulação baseada em dados de exemplo)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visualização de Documentos -->
+                    <div class="mt-8">
+                        <h5 class="font-semibold mb-4 flex items-center">
+                            <i data-lucide="eye" class="w-5 h-5 mr-2 text-purple-600"></i>
+                            Estrutura de Dados - Coleção "usuários"
+                        </h5>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="table-visualization">
+                                <div class="table-header">Documento JSON</div>
+                                <div class="table-row">
+                                    <pre class="text-xs text-gray-700">{
+  "_id": "64a...",
+  "nome": "João Silva",
+  "email": "joao@email.com",
+  "idade": 30,
+  "cidade": "São Paulo",
+  "habilidades": ["JS", "React"]
+}</pre>
+                                </div>
+                            </div>
+                            <div class="table-visualization">
+                                <div class="table-header">Equivalente SQL</div>
+                                <div class="table-row">
+                                    <pre class="text-xs text-gray-700">usuarios:
+├── id: 1
+├── nome: João Silva
+├── email: joao@email.com
+├── idade: 30
+└── cidade: São Paulo
+
+habilidades:
+├── usuario_id: 1
+├── habilidade: JS
+└── habilidade: React</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modelagem de Dados -->
+            <section class="interactive-card p-8">
+                <div class="flex items-start mb-6">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 p-3 rounded-lg mr-4">
+                        <i data-lucide="git-branch" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold mb-2">Modelagem de Dados</h2>
+                        <p class="text-gray-600">Design de esquemas eficientes, normalização, índices e otimização de performance.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- Normalização -->
+                    <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg border border-red-200">
+                        <h4 class="font-bold text-red-800 mb-3 flex items-center">
+                            <i data-lucide="filter" class="w-5 h-5 mr-2"></i>
+                            Normalização
+                        </h4>
+                        <div class="space-y-3 text-sm">
+                            <div>
+                                <strong class="text-red-700">1FN:</strong>
+                                <span class="text-red-600">Eliminar grupos repetitivos</span>
+                            </div>
+                            <div>
+                                <strong class="text-red-700">2FN:</strong>
+                                <span class="text-red-600">Dependências parciais</span>
+                            </div>
+                            <div>
+                                <strong class="text-red-700">3FN:</strong>
+                                <span class="text-red-600">Dependências transitivas</span>
+                            </div>
+                            <div>
+                                <strong class="text-red-700">FNBC:</strong>
+                                <span class="text-red-600">Chaves candidatas</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Índices -->
+                    <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg border border-orange-200">
+                        <h4 class="font-bold text-orange-800 mb-3 flex items-center">
+                            <i data-lucide="zap" class="w-5 h-5 mr-2"></i>
+                            Índices e Performance
+                        </h4>
+                        <pre class="text-sm text-orange-700">-- Criar índices
+CREATE INDEX idx_usuario_email
+ON usuarios (email);
+
+CREATE INDEX idx_posts_usuario_data
+ON posts (usuario_id, data_criacao);
+
+-- Índices compostos
+CREATE INDEX idx_pedidos_status_data
+ON pedidos (status, data_pedido DESC);
+
+-- Análise de performance
+EXPLAIN ANALYZE
+SELECT * FROM usuarios WHERE email = 'teste@email.com';</pre>
+                    </div>
+
+                    <!-- Estratégias NoSQL -->
+                    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-lg border border-yellow-200">
+                        <h4 class="font-bold text-yellow-800 mb-3 flex items-center">
+                            <i data-lucide="settings" class="w-5 h-5 mr-2"></i>
+                            Estratégias NoSQL
+                        </h4>
+                        <div class="space-y-2 text-sm text-yellow-700">
+                            <div><strong>Embedding:</strong> Documentos aninhados</div>
+                            <div><strong>Referencing:</strong> Referências entre documentos</div>
+                            <div><strong>Hybrid:</strong> Mix de estratégias</div>
+                            <div><strong>Denormalization:</strong> Dados duplicados</div>
+                            <div><strong>Atomic Operations:</strong> Transações locais</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-lg p-8 border border-red-200">
+                    <h4 class="font-bold mb-4 flex items-center">
+                        <i data-lucide="check-square" class="w-5 h-5 mr-2 text-red-600"></i>
+                        Boas Práticas de Modelagem
+                    </h4>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-3 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>SQL:</strong> Normalizar para reduzir redundância
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-3 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>SQL:</strong> Usar chaves estrangeiras para integridade
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-3 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>SQL:</strong> Indexar campos frequentemente consultados
+                                </div>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-3 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>NoSQL:</strong> Embedding para dados relacionados
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-3 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>NoSQL:</strong> Referencing para relacionamentos complexos
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i data-lucide="check" class="w-5 h-5 mr-3 mt-0.5 text-green-600 flex-shrink-0"></i>
+                                <div>
+                                    <strong>NoSQL:</strong> Considerar padrões de acesso
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="mt-16 bg-gradient-to-r from-gray-50 to-gray-100 rounded-lg p-8 border border-gray-200">
+            <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-600">
+                    <i data-lucide="arrow-left" class="w-4 h-4 inline mr-1"></i>
+                    Módulo Anterior
+                </div>
+                <div class="flex space-x-4">
+                    <button class="btn btn-secondary">
+                        <i data-lucide="book-open" class="w-4 h-4 mr-2"></i>
+                        Revisar Conceitos
+                    </button>
+                    <button class="btn btn-primary">
+                        Próximo Módulo
+                        <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

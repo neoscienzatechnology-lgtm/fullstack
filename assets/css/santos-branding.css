@@ -1,0 +1,147 @@
+/* Branding da Santos Tech - Cores e Identidade Visual */
+
+:root {
+    /* Paleta de Cores da Santos Tech */
+    --santos-primary: #d32f2f;      /* Vermelho vibrante principal */
+    --santos-secondary: #ff3b3b;    /* Vermelho vibrante secundário */
+    --santos-accent: #ffffff;       /* Branco puro */
+    --santos-dark: #1a1a1a;         /* Preto/cinza escuro */
+    --santos-success: #10b981;      /* Verde sucesso */
+    --santos-warning: #f59e0b;      /* Laranja aviso */
+    --santos-error: #ef4444;        /* Vermelho erro */
+
+    /* Gradientes da Santos Tech */
+    --santos-gradient-primary: linear-gradient(135deg, #d32f2f 0%, #ff3b3b 100%);
+    --santos-gradient-secondary: linear-gradient(135deg, #d32f2f 0%, #1a1a1a 100%);
+    --santos-gradient-accent: linear-gradient(135deg, #ffffff 0%, #f59e0b 100%);
+
+    /* Tema da Santos Tech */
+    --santos-bg-primary: #ffffff;   /* Branco puro */
+    --santos-bg-secondary: #f8f8f8; /* Branco acinzentado */
+    --santos-text-primary: #1a1a1a; /* Preto */
+    --santos-text-secondary: #333333; /* Cinza escuro */
+    --santos-border: #e0e0e0;       /* Cinza claro */
+
+    /* Tema escuro da Santos Tech */
+    --santos-dark-bg: #1a1a1a;      /* Preto */
+    --santos-dark-surface: #2a2a2a; /* Cinza muito escuro */
+    --santos-dark-text: #ffffff;    /* Branco */
+    --santos-dark-secondary: #cccccc; /* Cinza claro */
+}
+
+/* Classes de utilidade da Santos Tech */
+.santos-primary { background: var(--santos-primary); }
+.santos-secondary { background: var(--santos-secondary); }
+.santos-accent { background: var(--santos-accent); }
+.santos-dark { background: var(--santos-dark); }
+
+.santos-text-primary { color: var(--santos-text-primary); }
+.santos-text-secondary { color: var(--santos-text-secondary); }
+.santos-text-accent { color: var(--santos-accent); }
+
+.santos-bg-primary { background: var(--santos-bg-primary); }
+.santos-bg-secondary { background: var(--santos-bg-secondary); }
+
+.santos-gradient-primary { background: var(--santos-gradient-primary); }
+.santos-gradient-secondary { background: var(--santos-gradient-secondary); }
+
+/* Componentes específicos da Santos Tech */
+.santos-card {
+    background: white;
+    border: 2px solid var(--santos-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(210, 47, 47, 0.1);
+    transition: all 0.3s ease;
+}
+
+.santos-card:hover {
+    border-color: var(--santos-primary);
+    box-shadow: 0 8px 25px rgba(210, 47, 47, 0.2);
+    transform: translateY(-2px);
+}
+
+.santos-button-primary {
+    background: var(--santos-gradient-primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.santos-button-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(210, 47, 47, 0.3);
+}
+
+.santos-header {
+    background: var(--santos-gradient-primary);
+    color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+
+.santos-welcome {
+    background: var(--santos-bg-secondary);
+    border: 2px solid var(--santos-border);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.santos-badge {
+    background: var(--santos-gradient-secondary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Tema escuro da Santos Tech */
+.santos-dark-theme {
+    --bg-primary: var(--santos-dark-bg);
+    --bg-secondary: var(--santos-dark-surface);
+    --text-primary: var(--santos-dark-text);
+    --text-secondary: var(--santos-dark-secondary);
+    --border-color: #404040;
+}
+
+.santos-dark-theme body {
+    background: var(--santos-dark-bg);
+    color: var(--santos-dark-text);
+}
+
+.santos-dark-theme .santos-card {
+    background: var(--santos-dark-surface);
+    border-color: #404040;
+    color: var(--santos-dark-text);
+}
+
+.santos-dark-theme .santos-welcome {
+    background: var(--santos-dark-surface);
+    border-color: #404040;
+    color: var(--santos-dark-text);
+}
+
+/* Responsividade da Santos Tech */
+@media (max-width: 768px) {
+    .santos-header {
+        padding: 1.5rem;
+    }
+
+    .santos-welcome {
+        padding: 1.5rem;
+    }
+
+    .santos-card {
+        margin: 1rem 0;
+    }
+}
